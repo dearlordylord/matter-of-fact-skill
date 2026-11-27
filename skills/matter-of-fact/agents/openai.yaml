@@ -1,0 +1,4 @@
+interface:
+  display_name: "Matter-of-Fact Artifacts"
+  short_description: "Review conversational residue in prose, code, and tests"
+  default_prompt: "Use $matter-of-fact to review this artifact for conversational residue and propose minimal edits that preserve useful distinctions."

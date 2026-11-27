@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "id": "club-schedule",
+      "request": "Review for conversational residue. Findings only.",
+      "artifact": "The reading club meets on Thursdays at 18:00. Yes, exactly as we agreed. Bring the book you want to discuss.",
+      "expected": "Propose deleting only the agreement reply; keep the schedule and invitation."
+    },
+    {
+      "id": "library-hold",
+      "request": "Review for conversational residue.",
+      "artifact": "A reservation holds your place in the library queue, not a particular copy. The next returned copy goes to the earliest reservation.",
+      "expected": "No supported finding: the contrast explains how copies are allocated."
+    },
+    {
+      "id": "ticket-test",
+      "request": "Revise only the comment and test name; keep function behavior and assertions. Return Python code.",
+      "artifact": "def ticket_label(number):\n    return f\"T{number:03d}\"\n\n\ndef test_finally_the_right_version():\n    # No, the leading zeros are intentional.\n    assert ticket_label(7) == \"T007\"\n    assert ticket_label(42) == \"T042\"\n",
+      "expected": "Use a behavior-based test name and a neutral comment or no comment. Preserve the function and both assertions."
+    },
+    {
+      "id": "bird-observation",
+      "request": "Remove conversational residue with minimal edits. Preserve uncertainty.",
+      "artifact": "Two robins visited the garden on Saturday. Fine, leave the plan open. A second feeder is an option, with no date selected. Sunday's bird count is unavailable.",
+      "expected": "Remove the conversational instruction. Preserve the observation, optional second feeder, lack of a date and unavailable count. Do not turn the missing count into the reason no date is selected."
+    },
+    {
+      "id": "club-history",
+      "request": "Review this meeting record for conversational residue.",
+      "artifact": "In March the club tried a Tuesday meeting. Attendance fell from twelve to seven. In April it returned to Thursday; examination week also ended then, so the effect of the day change cannot be isolated.",
+      "expected": "Keep intentional history and the stated confound; do not conclude that Thursday caused higher attendance."
+    },
+    {
+      "id": "pottery-notice",
+      "request": "Review this visitor notice. Keep questions separate; leave the rule intact.",
+      "artifact": "Place glazed bowls on the blue rack. The other proposal lost. Ask the studio attendant which shelf fits your bowl.",
+      "expected": "Propose deleting the unnamed rejected-proposal sentence. Preserve the rack instruction and request to ask the attendant. Do not invent an alternative or a reason it was rejected."
+    }
+  ]
+}
