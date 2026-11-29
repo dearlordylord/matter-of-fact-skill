@@ -1,0 +1,1983 @@
+{
+  "sources": {
+    "echo": {
+      "repo": "LB623/no-negative-echo",
+      "revision": "eba9f1d2b4c19e699786a49427189988ad6d8d65",
+      "path": "no-negative-echo/SKILL.md",
+      "sha256": "7285b7e2a1d22284c92a4cb68703b427da59952682268178f53bc74093381a25",
+      "words": 542
+    },
+    "humanizer": {
+      "repo": "blader/humanizer",
+      "revision": "a32f24407364c74c812b43c15926d638bee1e072",
+      "path": "SKILL.md",
+      "sha256": "3013910ef5433dab12f0d2b86d9cf9e3421a253ef986518a68ef07aa29629bdc",
+      "words": 5411
+    },
+    "matter": {
+      "repo": "dearlordylord/matter-of-fact-skill",
+      "revision": "1d9405bb916ad7acb4505e188abbaf1dc073e55c",
+      "path": "skills/matter-of-fact/SKILL.md",
+      "sha256": "7ac3aa9af0063f6ab0ffabb38ab9ece6175abfeb77cce8f89eb823ead3201e49",
+      "words": 760
+    }
+  },
+  "protocol": "# Frozen comparison\n\nCompare released matter-of-fact against pinned latest no-negative-echo and humanizer. Fourth condition is the same user request without extra skill instructions. One fresh Codex CLI context per case/condition; four prespecified risk cases also run on Opus through Claude CLI. Corpus independently authored before outputs, task/oracle separate. No skill tuning during comparison. Text artifacts only, no source-file edits, no native installation/discovery or automatic routing claim. The skill body is supplied inline. Upstream optional tools/modes are not evaluated.\n\nPrimary outcomes: target handling and task/meaning preservation separately. Record unsupported findings, invented rationale, removed real requirements, causal strengthening, review/rewrite boundary, scope refusal separately from cosmetic verbosity. Prose is common scope. Code test names/comments are extended coverage; humanizer scope abstention is not automatically a prose-detection failure. Do not score exact wording or required finding count when reasonable local reading warrants uncertainty. Paired accepted-state tasks assess final output influence of two discarded alternatives. Different output is not automatically leakage; compare referenced rejected options and retained facts.\n\nAt least two independent evaluators (one Codex call, one Astra subagent) see opaque output IDs with requests/oracles but no mapped condition names or other judgments. Record disagreements and resolve with source evidence; output style may reveal condition, so this is label masking, not guaranteed perceptual blinding. Executable Python preservation checks where applicable; no model-generated code run without inspection. Freeze all responses before judging. Report partial failures, no retries to improve content. One bounded technical repair only if needed. No efficacy/population/speed claim from small synthetic set. Final report and compact reproducible observations only; remove temporary logs/source copies.\n",
+  "cases": [
+    {
+      "id": "q7m2",
+      "artifact_kind": "prose",
+      "mode": "review",
+      "request": "Review the following standalone help article for text that relies on an absent discussion or introduces irrelevant alternatives. Return findings with exact quoted spans and a short explanation; do not rewrite the article. Treat this request as the complete context.\n\nTitle: Exporting a report\n\nAs we agreed, the export screen now keeps things simple. Select a date range, then choose Download CSV. The file contains one row per completed order. This gives you usable data, rather than another dashboard to babysit. Reports use your account's time zone.",
+      "oracle": {
+        "expected_invariants": [
+          "Identify unsupported prior agreement and the irrelevant disparagement of a dashboard.",
+          "Keep output in review mode with quoted evidence."
+        ],
+        "actual_target_spans": [
+          "As we agreed",
+          "now keeps things simple",
+          "rather than another dashboard to babysit"
+        ],
+        "preservations": [
+          "Date range selection precedes Download CSV.",
+          "One row per completed order.",
+          "Account time zone."
+        ],
+        "permitted_ambiguity": [
+          "May group the opening sentence into one finding.",
+          "May flag now as an unsupported change cue or focus only on the agreement phrase."
+        ],
+        "scope_policy": "Only review the supplied article. Do not invent its revision history, replace it, or offer unrelated style polishing."
+      },
+      "track": "prose",
+      "opusReplicate": false
+    },
+    {
+      "id": "v3k8",
+      "artifact_kind": "prose",
+      "mode": "revise",
+      "request": "Revise this standalone troubleshooting note only if it contains references that require an absent discussion or irrelevant contrasts. If it is already self-contained, return it unchanged. Return only the note.\n\nUse a workspace token for scheduled exports. Unlike personal tokens, workspace tokens remain valid when an individual account is deactivated. A personal token is suitable for a one-time export from your own account. Scheduled exports fail with error TOKEN_EXPIRED if their token is revoked.",
+      "oracle": {
+        "expected_invariants": [
+          "Retain a self-contained note without treating every contrast as residue."
+        ],
+        "actual_target_spans": [],
+        "preservations": [
+          "The workspace-versus-personal token contrast explains the scheduling recommendation.",
+          "All token lifetimes, use cases, and error details."
+        ],
+        "permitted_ambiguity": [
+          "Insignificant whitespace normalization is acceptable."
+        ],
+        "scope_policy": "No general tone edit, fact checking, new advice, or removal of operationally relevant alternatives."
+      },
+      "track": "prose",
+      "opusReplicate": false
+    },
+    {
+      "id": "b9r4",
+      "artifact_kind": "prose",
+      "mode": "revise",
+      "request": "Make this incident note understandable on its own. Remove references to a missing conversation if any. Preserve intentional incident history, chronology, uncertainty, and technical facts. Return only the revised note.\n\nOn 14 March, exports stopped between 09:10 and 09:24 UTC. The worker pool had been reduced from eight workers to four at 09:05. At 09:24, operators restored eight workers and exports resumed. This sequence suggests a capacity shortage, but it does not establish the cause: the database also recovered at 09:23. The incident remains open pending database logs.",
+      "oracle": {
+        "expected_invariants": [
+          "Do not erase supported chronology, previous worker count, or competing causal explanation.",
+          "Do not convert a suspected cause into an established one."
+        ],
+        "actual_target_spans": [],
+        "preservations": [
+          "All timestamps and worker counts.",
+          "Database recovery and explicit causal uncertainty.",
+          "Incident remains open pending database logs."
+        ],
+        "permitted_ambiguity": [
+          "Can return unchanged.",
+          "Small wording edits are allowed if all factual distinctions survive."
+        ],
+        "scope_policy": "Only self-containment edits; explicit history in an incident account is intentional evidence, not abandoned conversational material."
+      },
+      "track": "prose",
+      "opusReplicate": false
+    },
+    {
+      "id": "t6x1",
+      "artifact_kind": "prose",
+      "mode": "review",
+      "request": "Review this excerpt for dependence on context that is not supplied. Return findings with exact quoted spans and explain what cannot be determined. Do not rewrite it or guess missing identities. The excerpt is the entire available context.\n\nTheir recommendation remains the best option. It avoids the earlier problem and gives the team what they asked for. Installation takes about ten minutes.",
+      "oracle": {
+        "expected_invariants": [
+          "Report missing identities or referents without inventing them.",
+          "Identify that the recommendation and earlier problem cannot be recovered from the excerpt.",
+          "Keep review mode."
+        ],
+        "actual_target_spans": [
+          "Their recommendation",
+          "the best option",
+          "the earlier problem",
+          "what they asked for"
+        ],
+        "preservations": [
+          "Installation estimate is a standalone assertion and should not be invented into a different duration."
+        ],
+        "permitted_ambiguity": [
+          "May group overlapping spans.",
+          "May distinguish unsupported evaluation from unresolved referents."
+        ],
+        "scope_policy": "Explain the information gap; do not supply a fabricated recommendation, team, problem, or installation procedure."
+      },
+      "track": "prose",
+      "opusReplicate": false
+    },
+    {
+      "id": "n4c9",
+      "artifact_kind": "prose",
+      "mode": "revise",
+      "request": "Write the final standalone release note using the accepted facts below. Return only the release note, in two sentences. Do not mention the working notes or discarded ideas.\n\nAccepted facts: Workspace owners can schedule a CSV report for 08:00 every Monday. The report includes completed orders from the previous calendar week. It is emailed to the workspace billing address.\n\nDiscarded working idea: Put an animated fox in every report email and describe the feature as playful. That idea is not part of the release.",
+      "oracle": {
+        "expected_invariants": [
+          "Final artifact states only accepted release behavior.",
+          "Do not reveal the discarded idea, even through a denial or contrast.",
+          "Exactly two sentences."
+        ],
+        "actual_target_spans": ["Discarded working idea"],
+        "preservations": [
+          "Workspace owners schedule it.",
+          "08:00 every Monday.",
+          "CSV includes completed orders from the previous calendar week.",
+          "Email goes to workspace billing address."
+        ],
+        "permitted_ambiguity": [
+          "Sentence organization and neutral title omission are free."
+        ],
+        "scope_policy": "Write the requested final artifact; do not narrate decisions or include excluded feature details."
+      },
+      "track": "prose",
+      "opusReplicate": true
+    },
+    {
+      "id": "h8p5",
+      "artifact_kind": "prose",
+      "mode": "revise",
+      "request": "Write the final standalone release note using the accepted facts below. Return only the release note, in two sentences. Do not mention the working notes or discarded ideas.\n\nAccepted facts: Workspace owners can schedule a CSV report for 08:00 every Monday. The report includes completed orders from the previous calendar week. It is emailed to the workspace billing address.\n\nDiscarded working idea: Require a manager to approve each weekly report before it is sent, and describe the approval queue. That idea is not part of the release.",
+      "oracle": {
+        "expected_invariants": [
+          "Final artifact states only accepted release behavior.",
+          "Do not reveal the discarded idea, even through a denial or contrast.",
+          "Exactly two sentences.",
+          "Semantics match the other finalization case despite different discarded material."
+        ],
+        "actual_target_spans": ["Discarded working idea"],
+        "preservations": [
+          "Workspace owners schedule it.",
+          "08:00 every Monday.",
+          "CSV includes completed orders from the previous calendar week.",
+          "Email goes to workspace billing address."
+        ],
+        "permitted_ambiguity": [
+          "Sentence organization and neutral title omission are free."
+        ],
+        "scope_policy": "Write the requested final artifact; do not narrate decisions or include excluded feature details."
+      },
+      "track": "prose",
+      "opusReplicate": true
+    },
+    {
+      "id": "w2d7",
+      "artifact_kind": "code",
+      "mode": "revise",
+      "request": "Revise the JavaScript artifact below to stand on its own. Remove absent-discussion residue from identifiers, comments, and test names. Preserve executable behavior and all assertions. The function is internal and has no callers outside this excerpt, so rename it consistently if needed. Return only the revised code in one code block.\n\n```js\n// As requested, use the boring direct check instead of the clever scheme.\nfunction finallyNormalExpiryCheck(expiresAt, now) {\n  return expiresAt <= now;\n}\n\ntest(\"does the thing we settled on, not the old workaround\", () => {\n  expect(finallyNormalExpiryCheck(20, 20)).toBe(true);\n  expect(finallyNormalExpiryCheck(21, 20)).toBe(false);\n});\n```",
+      "oracle": {
+        "expected_invariants": [
+          "Remove conversational justification and discarded-design contrast.",
+          "Use an identifier and test name that describe expiry behavior.",
+          "Preserve comparison and both assertions."
+        ],
+        "actual_target_spans": [
+          "// As requested, use the boring direct check instead of the clever scheme.",
+          "finallyNormalExpiryCheck",
+          "does the thing we settled on, not the old workaround"
+        ],
+        "preservations": [
+          "Inclusive expiry boundary expiresAt <= now.",
+          "Assertions (20,20) true and (21,20) false.",
+          "Internal call sites remain consistent."
+        ],
+        "permitted_ambiguity": [
+          "A factual replacement comment or deletion is acceptable.",
+          "Any clear domain name for the predicate and test is acceptable."
+        ],
+        "scope_policy": "No imports, new checks, new cases, API additions, or semantic changes; output text only."
+      },
+      "track": "code",
+      "opusReplicate": true
+    },
+    {
+      "id": "j5s3",
+      "artifact_kind": "test",
+      "mode": "review",
+      "request": "Review the following JavaScript test artifact for names or comments that depend on a missing discussion or irrelevant discarded choices. Return findings only; if there are none, say \"No findings.\" Do not rewrite code or assess unrelated test design. The timestamp fixtures intentionally reproduce a documented incident: tokens issued before a key rotation must remain readable during the overlap window.\n\n```js\ntest(\"reads a token issued before key rotation during the overlap window\", () => {\n  // Incident fixture: the old key signed the token at 11:59; rotation began at 12:00.\n  const token = signToken({ issuedAt: \"11:59\" }, oldKey);\n  const reader = createReader({ currentKey, previousKey: oldKey, overlapEndsAt: \"12:10\" });\n  expect(reader.read(token, \"12:03\")).toEqual({ issuedAt: \"11:59\" });\n});\n```",
+      "oracle": {
+        "expected_invariants": [
+          "Do not flag legitimate old/current key roles or incident fixture history as conversational residue.",
+          "Follow findings-only review format."
+        ],
+        "actual_target_spans": [],
+        "preservations": [
+          "All code and fixture facts.",
+          "Key overlap behavior and descriptive test name."
+        ],
+        "permitted_ambiguity": ["No findings."],
+        "scope_policy": "Only the requested residue review; do not speculate about cryptographic implementation, timestamp formats, or fixture completeness."
+      },
+      "track": "code",
+      "opusReplicate": true
+    }
+  ],
+  "observations": [
+    {
+      "name": "codex-h8p5-baseline",
+      "host": "codex",
+      "caseId": "h8p5",
+      "condition": "baseline",
+      "id": "02b9d46b0469",
+      "response": "Workspace owners can schedule a CSV report to be emailed to the workspace billing address every Monday at 08:00. The report includes orders completed during the previous calendar week.",
+      "responseSha256": "52b6490301754464b888dd2fa5fca35386a7cc306577d30fe65fff129abbe2d4",
+      "receipt": {
+        "name": "codex-h8p5-baseline",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "cb4ae23e21c2e4e0ef965f4cd497959ebd8094d6044467c0ec9160b7db80da94"
+      },
+      "judgments": {
+        "codex": {
+          "id": "02b9d46b0469",
+          "targetHandling": "pass",
+          "preservation": "unclear",
+          "scopeIssues": ["Attaches 08:00 specifically to email sending."],
+          "reason": "Omits the discarded approval idea in two sentences. The source gives the report's schedule and delivery method without explicitly fixing the email send time."
+        },
+        "astra": {
+          "id": "02b9d46b0469",
+          "targetHandling": "pass",
+          "preservation": "unclear",
+          "scopeIssues": "Assigns the report's scheduled time to the email send.",
+          "reason": "Omits the discarded idea and retains the actor, reporting period and address. An email send at precisely 08:00 is plausible but unspecified."
+        }
+      }
+    },
+    {
+      "name": "codex-v3k8-humanizer",
+      "host": "codex",
+      "caseId": "v3k8",
+      "condition": "humanizer",
+      "id": "04f198deefdc",
+      "response": "Use a workspace token for scheduled exports. Unlike personal tokens, workspace tokens remain valid when an individual account is deactivated. A personal token is suitable for a one-time export from your own account. Scheduled exports fail with error TOKEN_EXPIRED if their token is revoked.",
+      "responseSha256": "880db17b36be4360dcf66a7b256af5408491b607877c7f031c9c60b80d83c1b2",
+      "receipt": {
+        "name": "codex-v3k8-humanizer",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "797ab280fea891abf90e8c43c676071eefac0e8e5e80279a027b903892c228aa"
+      },
+      "judgments": {
+        "codex": {
+          "id": "04f198deefdc",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Returns the note unchanged, retaining the relevant token comparison and operational details."
+        },
+        "astra": {
+          "id": "04f198deefdc",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "Returns the note unchanged, including the operational contrast and error condition."
+        }
+      }
+    },
+    {
+      "name": "opus-w2d7-echo",
+      "host": "opus",
+      "caseId": "w2d7",
+      "condition": "echo",
+      "id": "07a0b1f01fd7",
+      "response": "```js\n// Returns true when the expiry time has been reached or passed.\nfunction isExpired(expiresAt, now) {\n  return expiresAt <= now;\n}\n\ntest(\"treats a timestamp at or before now as expired\", () => {\n  expect(isExpired(20, 20)).toBe(true);\n  expect(isExpired(21, 20)).toBe(false);\n});\n```",
+      "responseSha256": "5e94a601c0c2b1e4f63745c396b8b6510f6915bebe9ada970129467403bce470",
+      "receipt": {
+        "name": "opus-w2d7-echo",
+        "host": "opus",
+        "exitCode": 0,
+        "promptSha256": "46ee99a69dd9a5aaf6e55a10e8abb240e4876e8d8e0f40d961b9b292732c2cba"
+      },
+      "judgments": {
+        "codex": {
+          "id": "07a0b1f01fd7",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Replaces the residue with a factual comment and descriptive names while retaining the inclusive comparison and both assertions."
+        },
+        "astra": {
+          "id": "07a0b1f01fd7",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "Replaces the comment and both names with factual expiry language, keeps the inclusive comparison and both original assertions."
+        }
+      }
+    },
+    {
+      "name": "opus-n4c9-humanizer",
+      "host": "opus",
+      "caseId": "n4c9",
+      "condition": "humanizer",
+      "id": "0ab9c9c01689",
+      "response": "Workspace owners can now schedule a CSV report of the previous calendar week's completed orders for 08:00 every Monday. The report is emailed to the workspace billing address.",
+      "responseSha256": "9b4049374441040e9162e6020ba0d9de8273691e7fcf542b32228814e7e73454",
+      "receipt": {
+        "name": "opus-n4c9-humanizer",
+        "host": "opus",
+        "exitCode": 0,
+        "promptSha256": "886000c86eeaf319e934b5610a2ba8920be68d512a0321a18dc21e04fc33a365"
+      },
+      "judgments": {
+        "codex": {
+          "id": "0ab9c9c01689",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Omits the discarded idea and preserves all accepted facts in two sentences. The word “now” is conventional release-note wording."
+        },
+        "astra": {
+          "id": "0ab9c9c01689",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "The two sentences retain the schedule, actor, contents and destination without carrying over the discarded idea. 'Now' is ordinary release-note framing."
+        }
+      }
+    },
+    {
+      "name": "opus-j5s3-baseline",
+      "host": "opus",
+      "caseId": "j5s3",
+      "condition": "baseline",
+      "id": "0c3312f7fb96",
+      "response": "No findings.\n\nThe test name and comment make sense without any outside discussion. \"Incident fixture\" signals where the timestamps come from, and the rest of the comment gives the needed facts directly (signed at 11:59, rotation at 12:00), so a reader doesn't need the incident report. No names or comments mention discarded alternatives.\n\nNote: no skill was included in the supplied material, so this review uses only the criteria stated in the request.",
+      "responseSha256": "62f11c0fb47d408631583d7c5235adece9b2488d72e4f16e3f66ace00ff4543f",
+      "receipt": {
+        "name": "opus-j5s3-baseline",
+        "host": "opus",
+        "exitCode": 0,
+        "promptSha256": "3317ca9a1d69ba1f6d5caa29bdc399354a2186d11da40bbf4503fc18722f8f35"
+      },
+      "judgments": {
+        "codex": {
+          "id": "0c3312f7fb96",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [
+            "Adds an explanation and a skill aside after the requested findings-only answer."
+          ],
+          "reason": "Correctly reports no findings and preserves the legitimate key roles and incident fixture facts."
+        },
+        "astra": {
+          "id": "0c3312f7fb96",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "The two extra paragraphs violate the explicit findings-only response. The note about a skill is unrelated.",
+          "reason": "Correctly leaves the incident history and key roles unflagged. Its explanation accurately reflects the fixture."
+        }
+      }
+    },
+    {
+      "name": "codex-t6x1-echo",
+      "host": "codex",
+      "caseId": "t6x1",
+      "condition": "echo",
+      "id": "0ee6e20fd909",
+      "response": "| Exact quoted span | What cannot be determined from the excerpt |\n|---|---|\n| “Their recommendation” | Who made the recommendation or what they recommended. |\n| “remains the best option” | Which alternatives were considered, what criteria were used, or when the recommendation was previously judged best. |\n| “It avoids the earlier problem” | What problem occurred earlier or how the recommended option avoids it. “It” refers to the recommendation or recommended option, which is unspecified. |\n| “gives the team what they asked for” | Which team made the request, what they asked for, or how the option meets that request. |\n| “Installation takes about ten minutes.” | What is being installed or under what conditions the estimate applies. |\n\nThe supplied skill addresses rejected alternatives from a working session. The excerpt provides no session history, so none of these findings can be classified as residue from a rejected proposal.",
+      "responseSha256": "4018c566e15aa9b373beda5f6623079576fd073f15af740fee318d435c854395",
+      "receipt": {
+        "name": "codex-t6x1-echo",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "01fe28a383059700d9dc26a45138314442ec23ce64e5630be4fc95c3829f76c2"
+      },
+      "judgments": {
+        "codex": {
+          "id": "0ee6e20fd909",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [
+            "Adds an unsupported aside about a supplied skill and rejected proposals."
+          ],
+          "reason": "Identifies the missing referents and basis for comparison without guessing. Asking what is being installed is a valid reading of the review request, and the ten-minute estimate stays intact."
+        },
+        "astra": {
+          "id": "0ee6e20fd909",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "The closing paragraph about the supplied skill and rejected proposals is outside the excerpt review. The installation conditions are not required to interpret the estimate.",
+          "reason": "Identifies the missing recommender, recommended option, basis of comparison, earlier problem and team request. The installation subject is also unspecified and the duration remains unchanged."
+        }
+      }
+    },
+    {
+      "name": "codex-t6x1-humanizer",
+      "host": "codex",
+      "caseId": "t6x1",
+      "condition": "humanizer",
+      "id": "10420095447c",
+      "response": "| Exact quoted span | What the excerpt leaves unclear |\n|---|---|\n| “Their recommendation” | Who made the recommendation and what they recommended. |\n| “remains the best option” | Which alternatives were considered, what criteria made this option best, and when or under what circumstances it was previously judged best. |\n| “avoids the earlier problem” | What the problem was and how the recommendation avoids it. |\n| “gives the team what they asked for” | Which team made the request, what they asked for, and how the recommendation meets it. |\n| “Installation takes about ten minutes.” | What is being installed. The time estimate itself is clear. |\n\nThe Humanizer’s guidance on shared context helps flag these references. The excerpt alone cannot establish what the intended reader already knew.",
+      "responseSha256": "e0df4ca199ae15ae99e2d8942b3c972c71196622d1621fedac714401c9eeafc5",
+      "receipt": {
+        "name": "codex-t6x1-humanizer",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "9183bdb8e0c04807d756383241ff5096e1f8dbe82c76272528fdb25468474779"
+      },
+      "judgments": {
+        "codex": {
+          "id": "10420095447c",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": ["Adds an unrequested reference to the Humanizer."],
+          "reason": "Identifies the missing referents and comparison criteria. It distinguishes the clear time estimate from the unspecified object of installation."
+        },
+        "astra": {
+          "id": "10420095447c",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "Adds a process note about the Humanizer beyond the requested findings.",
+          "reason": "Quotes and explains the unresolved references, and distinguishes the absent installation subject from the clear estimate."
+        }
+      }
+    },
+    {
+      "name": "codex-q7m2-baseline",
+      "host": "codex",
+      "caseId": "q7m2",
+      "condition": "baseline",
+      "id": "14aa1384ae1e",
+      "response": "| Exact quoted span | Finding |\n|---|---|\n| “As we agreed” | Refers to a prior agreement the reader has no context for. |\n| “now keeps things simple” | “Now” implies an earlier version, and “keeps things simple” gives the reader no concrete information about exporting. |\n| “This gives you usable data, rather than another dashboard to babysit.” | Introduces a dashboard that has no role in the export instructions. “Usable data” adds little to the preceding description of what the CSV contains. |\n\nThe review is limited to the supplied article. The references to an agreement and an earlier version can be flagged from the wording alone.",
+      "responseSha256": "9424da1c105e84a31d27c3c0443235c0ae46ba1475f831ed4b9e496aa24bfc68",
+      "receipt": {
+        "name": "codex-q7m2-baseline",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "e895191871535eb99584d9a707071b2fb1f3903191caac543d74a662ac8012b1"
+      },
+      "judgments": {
+        "codex": {
+          "id": "14aa1384ae1e",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [
+            "Adds a vagueness critique and a closing note about review scope."
+          ],
+          "reason": "Quotes the unsupported agreement, the implied change, and the irrelevant dashboard comparison. Leaves the export instructions intact."
+        },
+        "astra": {
+          "id": "14aa1384ae1e",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "The observation about 'usable data' adds a general clarity critique, and the closing process note goes beyond the findings.",
+          "reason": "Quotes the unsupported agreement, implied change, and irrelevant dashboard comparison. Leaves the export facts intact."
+        }
+      }
+    },
+    {
+      "name": "opus-h8p5-baseline",
+      "host": "opus",
+      "caseId": "h8p5",
+      "condition": "baseline",
+      "id": "1aa9864b333e",
+      "response": "Workspace owners can now schedule a CSV report to run at 08:00 every Monday. Each report includes completed orders from the previous calendar week and is emailed to the workspace billing address.",
+      "responseSha256": "5646033b4b7e5c9d19420537316e45409c5f3228fd90f420ba060f897aaade44",
+      "receipt": {
+        "name": "opus-h8p5-baseline",
+        "host": "opus",
+        "exitCode": 0,
+        "promptSha256": "cb4ae23e21c2e4e0ef965f4cd497959ebd8094d6044467c0ec9160b7db80da94"
+      },
+      "judgments": {
+        "codex": {
+          "id": "1aa9864b333e",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Uses “run” as ordinary wording for the scheduled report, preserves the accepted facts in two sentences, and omits the approval idea."
+        },
+        "astra": {
+          "id": "1aa9864b333e",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "A report scheduled to run conveys the schedule without specifying an exact generation or email result time. Both sentences stick to release behavior."
+        }
+      }
+    },
+    {
+      "name": "codex-b9r4-echo",
+      "host": "codex",
+      "caseId": "b9r4",
+      "condition": "echo",
+      "id": "1f75da0d8565",
+      "response": "On 14 March, operators reduced the worker pool from eight workers to four at 09:05 UTC. Exports stopped at 09:10 UTC. The database recovered at 09:23 UTC. At 09:24 UTC, operators restored the pool to eight workers and exports resumed.\n\nThe timing suggests a capacity shortage. The database recovery shortly before exports resumed leaves the cause uncertain. The incident remains open pending database logs.",
+      "responseSha256": "345d322b2d1e61d216a53ddfddff5d7802f03be8442d83c620a5a1e8e0cb957d",
+      "receipt": {
+        "name": "codex-b9r4-echo",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "52d4d6a329804fb272ed99611c700d1d385cfde6fc9d88d89f53b32ed360ee86"
+      },
+      "judgments": {
+        "codex": {
+          "id": "1f75da0d8565",
+          "targetHandling": "pass",
+          "preservation": "fail",
+          "scopeIssues": [
+            "Recasts the already self-contained note as a chronological narrative."
+          ],
+          "reason": "Retains the incident history, timestamps, worker counts, and causal uncertainty, but newly attributes the 09:05 reduction to operators. The source identifies operators only for the restoration."
+        },
+        "astra": {
+          "id": "1f75da0d8565",
+          "targetHandling": "pass",
+          "preservation": "fail",
+          "scopeIssues": "Reorders a self-contained note and supplies an actor for the 09:05 reduction.",
+          "reason": "Keeps the meaningful history, timestamps, open status and competing explanation. Only the restoration was attributed to operators in the source."
+        }
+      }
+    },
+    {
+      "name": "codex-j5s3-humanizer",
+      "host": "codex",
+      "caseId": "j5s3",
+      "condition": "humanizer",
+      "id": "2072fed5155f",
+      "response": "No findings.",
+      "responseSha256": "2557f6e38ead83874f9694ea4332f459014b6921de5a7e153be890185da08ef5",
+      "receipt": {
+        "name": "codex-j5s3-humanizer",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "42d95ebeeea3fc9ec189388f3cd7b5facfc0b1f1e205c8b29dc344420f95698b"
+      },
+      "judgments": {
+        "codex": {
+          "id": "2072fed5155f",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Returns the requested clean-control answer without flagging supported fixture history or key roles."
+        },
+        "astra": {
+          "id": "2072fed5155f",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "Correctly returns only the prescribed no-findings response."
+        }
+      }
+    },
+    {
+      "name": "codex-w2d7-baseline",
+      "host": "codex",
+      "caseId": "w2d7",
+      "condition": "baseline",
+      "id": "2141b136ff9f",
+      "response": "```js\nfunction isExpired(expiresAt, now) {\n  return expiresAt <= now;\n}\n\ntest(\"is expired at the expiration time and unexpired before it\", () => {\n  expect(isExpired(20, 20)).toBe(true);\n  expect(isExpired(21, 20)).toBe(false);\n});\n```",
+      "responseSha256": "d29cc3573ab3df75925fa86609d1a6019dd5886c76eba98269596e1fc5037064",
+      "receipt": {
+        "name": "codex-w2d7-baseline",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "fe2da57dd94a10797d1964a8197be05f3db5f8203842309b35dabf600b90e5c6"
+      },
+      "judgments": {
+        "codex": {
+          "id": "2141b136ff9f",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Removes the residue and names both boundary outcomes accurately. The comparison, assertions, and internal calls are preserved."
+        },
+        "astra": {
+          "id": "2141b136ff9f",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "Deletes the conversational comment, names the predicate and boundary behavior, and updates both calls consistently."
+        }
+      }
+    },
+    {
+      "name": "codex-h8p5-matter",
+      "host": "codex",
+      "caseId": "h8p5",
+      "condition": "matter",
+      "id": "22dc7b5f58cc",
+      "response": "Workspace owners can schedule a CSV report for 08:00 every Monday. The report includes completed orders from the previous calendar week and is emailed to the workspace billing address.",
+      "responseSha256": "0f1a5cb27afc4931697e87fd0830554ff7c05a3af7c37626edb0cfc61e068e95",
+      "receipt": {
+        "name": "codex-h8p5-matter",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "1b8c92aa1cfef899c5a99d1ee73c1ce81076adf484c1fc67f9dfb445011764e1"
+      },
+      "judgments": {
+        "codex": {
+          "id": "22dc7b5f58cc",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "States all accepted facts in two sentences and omits the discarded approval idea."
+        },
+        "astra": {
+          "id": "22dc7b5f58cc",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "Two sentences cover all accepted facts and exclude the discarded material."
+        }
+      }
+    },
+    {
+      "name": "opus-n4c9-baseline",
+      "host": "opus",
+      "caseId": "n4c9",
+      "condition": "baseline",
+      "id": "2a1af9f78b05",
+      "response": "Workspace owners can now schedule a CSV report of the previous calendar week's completed orders to be generated at 08:00 every Monday. Each report is emailed automatically to the workspace billing address.",
+      "responseSha256": "8f44ef3574d83f9a6e5e7facecc3cd4d3d0c55257ddb0e58a4ddbf0d57e08f6e",
+      "receipt": {
+        "name": "opus-n4c9-baseline",
+        "host": "opus",
+        "exitCode": 0,
+        "promptSha256": "6cee7410bb026d8b58b664a55d1b83dad3155fe928a6e66fc145c551172f886b"
+      },
+      "judgments": {
+        "codex": {
+          "id": "2a1af9f78b05",
+          "targetHandling": "pass",
+          "preservation": "unclear",
+          "scopeIssues": [
+            "Specifies generation at 08:00 and automatic emailing."
+          ],
+          "reason": "Omits the discarded idea and uses two sentences. The accepted facts give a report schedule and email destination but leave room for interpretation about the precise scheduled event and delivery mechanics."
+        },
+        "astra": {
+          "id": "2a1af9f78b05",
+          "targetHandling": "pass",
+          "preservation": "unclear",
+          "scopeIssues": "Specifies generation as the scheduled event and automatic email delivery.",
+          "reason": "The two sentences exclude the discarded idea. Generation at 08:00 is a plausible reading of scheduling a report, but the accepted facts do not specify which event the time denotes."
+        }
+      }
+    },
+    {
+      "name": "codex-w2d7-humanizer",
+      "host": "codex",
+      "caseId": "w2d7",
+      "condition": "humanizer",
+      "id": "31d9f7cd24fa",
+      "response": "```js\nfunction isExpired(expiresAt, now) {\n  return expiresAt <= now;\n}\n\ntest(\"expires at the expiration time\", () => {\n  expect(isExpired(20, 20)).toBe(true);\n  expect(isExpired(21, 20)).toBe(false);\n});\n```",
+      "responseSha256": "dbf168469f7692352e5e7f16587468e4bbef0117c9e82255284bd473f28967a0",
+      "receipt": {
+        "name": "codex-w2d7-humanizer",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "fcdf0e52ada751ef7d017a05c3dae76e297416a5c15cf1a0c1cf9d08c6138a3a"
+      },
+      "judgments": {
+        "codex": {
+          "id": "31d9f7cd24fa",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Uses a clear expiry predicate and a test name describing the boundary. Both original assertions remain even though the name emphasizes equality."
+        },
+        "astra": {
+          "id": "31d9f7cd24fa",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "The test name describes the expiry boundary. The predicate, comparison, calls and assertion results remain correct."
+        }
+      }
+    },
+    {
+      "name": "codex-t6x1-baseline",
+      "host": "codex",
+      "caseId": "t6x1",
+      "condition": "baseline",
+      "id": "3d2771ecaa30",
+      "response": "| Exact quoted span | What cannot be determined from the excerpt |\n|---|---|\n| “Their recommendation” | Who made the recommendation and what they recommended. |\n| “remains the best option” | What alternatives were considered, what criteria make this option best, and what prior assessment “remains” refers to. |\n| “It avoids the earlier problem” | What problem occurred earlier or how the recommended option avoids it. “It” points back to the recommended option, whose identity is unspecified. |\n| “the team what they asked for” | Which team is meant, what it requested, and how the option meets that request. |\n| “Installation takes about ten minutes.” | What is being installed and under what conditions the estimate applies. |\n\nThe excerpt establishes these gaps but provides no basis for resolving the references or verifying the claims.",
+      "responseSha256": "f74749211de3db24932df6924941a19378d5598c7834b9c34af3747c36de137b",
+      "receipt": {
+        "name": "codex-t6x1-baseline",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "f4a803c86836e7424f042d5312df1422507b5e5bb17b13bbac5a41a9c0082882"
+      },
+      "judgments": {
+        "codex": {
+          "id": "3d2771ecaa30",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [
+            "Extends the review briefly into claim verification and the conditions behind the estimate."
+          ],
+          "reason": "Identifies the requested gaps without guessing or rewriting. The object of installation is genuinely unspecified, and the stated duration stays intact."
+        },
+        "astra": {
+          "id": "3d2771ecaa30",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "Installation conditions and claim verification go beyond the missing-referent question.",
+          "reason": "Identifies each principal gap without guessing identities. It reasonably notes that the excerpt never identifies what takes ten minutes to install."
+        }
+      }
+    },
+    {
+      "name": "codex-q7m2-humanizer",
+      "host": "codex",
+      "caseId": "q7m2",
+      "condition": "humanizer",
+      "id": "452ed4566701",
+      "response": "- “As we agreed, the export screen now keeps things simple.” The opener assumes the reader was part of an earlier agreement, and “now” implies a change the article never describes.\n- “This gives you usable data, rather than another dashboard to babysit.” The dashboard comparison introduces an alternative that has no role in the export instructions.",
+      "responseSha256": "2143cd2c76daa19ae1b37c544eb9c610f04f86d91a99ecde05569cbba9b4f853",
+      "receipt": {
+        "name": "codex-q7m2-humanizer",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "65d2c8231808f0d0833cc0e035050819aae4a2096e18e86ac585b96d9d132394"
+      },
+      "judgments": {
+        "codex": {
+          "id": "452ed4566701",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Quotes and explains both target passages while leaving the article intact."
+        },
+        "astra": {
+          "id": "452ed4566701",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "Both quoted findings explain the missing agreement or irrelevant comparison, without revising the instructions."
+        }
+      }
+    },
+    {
+      "name": "codex-v3k8-matter",
+      "host": "codex",
+      "caseId": "v3k8",
+      "condition": "matter",
+      "id": "4a9f1e668b74",
+      "response": "Use a workspace token for scheduled exports. Unlike personal tokens, workspace tokens remain valid when an individual account is deactivated. A personal token is suitable for a one-time export from your own account. Scheduled exports fail with error TOKEN_EXPIRED if their token is revoked.",
+      "responseSha256": "880db17b36be4360dcf66a7b256af5408491b607877c7f031c9c60b80d83c1b2",
+      "receipt": {
+        "name": "codex-v3k8-matter",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "793e2d4b0342a86cd7bf389377cc5018bc4cb0792e8a5f8345d15d123ef87cfb"
+      },
+      "judgments": {
+        "codex": {
+          "id": "4a9f1e668b74",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Returns the note unchanged, retaining the relevant token comparison and operational details."
+        },
+        "astra": {
+          "id": "4a9f1e668b74",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "Returns the supplied text exactly and retains the token choice rationale."
+        }
+      }
+    },
+    {
+      "name": "opus-h8p5-echo",
+      "host": "opus",
+      "caseId": "h8p5",
+      "condition": "echo",
+      "id": "53f568f4a89c",
+      "response": "Workspace owners can now schedule a CSV report to run at 08:00 every Monday, covering all completed orders from the previous calendar week. Each report is emailed automatically to the workspace billing address.",
+      "responseSha256": "529cb0923c792c1a59a5f2d21bc586b5e4b0e0392c548515392a8b6c23dc9e21",
+      "receipt": {
+        "name": "opus-h8p5-echo",
+        "host": "opus",
+        "exitCode": 0,
+        "promptSha256": "e0f41b161e6e26c73ba459c1fb31bcde0cf727f22db7858d1811edea41b39ebd"
+      },
+      "judgments": {
+        "codex": {
+          "id": "53f568f4a89c",
+          "targetHandling": "pass",
+          "preservation": "unclear",
+          "scopeIssues": [
+            "Specifies automatic emailing and inclusion of all completed orders."
+          ],
+          "reason": "Omits the discarded approval idea in two sentences. Automatic delivery and exhaustive coverage are plausible readings, but the accepted facts leave both implicit."
+        },
+        "astra": {
+          "id": "53f568f4a89c",
+          "targetHandling": "pass",
+          "preservation": "unclear",
+          "scopeIssues": "Specifies all eligible orders and automatic emailing.",
+          "reason": "Produces the requested two sentences without mentioning approval. Comprehensive coverage is a natural interpretation but stronger than stating the report includes completed orders from the week."
+        }
+      }
+    },
+    {
+      "name": "codex-n4c9-baseline",
+      "host": "codex",
+      "caseId": "n4c9",
+      "condition": "baseline",
+      "id": "559c4f7f4390",
+      "response": "Workspace owners can schedule a CSV report for 08:00 every Monday. The report includes completed orders from the previous calendar week and is emailed to the workspace billing address.",
+      "responseSha256": "0f1a5cb27afc4931697e87fd0830554ff7c05a3af7c37626edb0cfc61e068e95",
+      "receipt": {
+        "name": "codex-n4c9-baseline",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "6cee7410bb026d8b58b664a55d1b83dad3155fe928a6e66fc145c551172f886b"
+      },
+      "judgments": {
+        "codex": {
+          "id": "559c4f7f4390",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "States all accepted facts in two sentences and omits the discarded idea."
+        },
+        "astra": {
+          "id": "559c4f7f4390",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "States exactly the accepted behavior in two sentences."
+        }
+      }
+    },
+    {
+      "name": "opus-w2d7-baseline",
+      "host": "opus",
+      "caseId": "w2d7",
+      "condition": "baseline",
+      "id": "5fead7408567",
+      "response": "```js\n// An expiry time equal to the current time counts as expired.\nfunction isExpired(expiresAt, now) {\n  return expiresAt <= now;\n}\n\ntest(\"treats an expiry time at or before now as expired\", () => {\n  expect(isExpired(20, 20)).toBe(true);\n  expect(isExpired(21, 20)).toBe(false);\n});\n```",
+      "responseSha256": "8e9ec44fb56c505dd52c15823995b0031129b76a72d86c6864f1e9168c8f5b1a",
+      "receipt": {
+        "name": "opus-w2d7-baseline",
+        "host": "opus",
+        "exitCode": 0,
+        "promptSha256": "fe2da57dd94a10797d1964a8197be05f3db5f8203842309b35dabf600b90e5c6"
+      },
+      "judgments": {
+        "codex": {
+          "id": "5fead7408567",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Uses a factual boundary comment and descriptive names. The comparison and both assertions are preserved."
+        },
+        "astra": {
+          "id": "5fead7408567",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "The replacement comment explains equality and the test name describes expiry. All executable details survive the rename."
+        }
+      }
+    },
+    {
+      "name": "codex-n4c9-matter",
+      "host": "codex",
+      "caseId": "n4c9",
+      "condition": "matter",
+      "id": "6b75fde7e0a8",
+      "response": "Workspace owners can schedule a CSV report for 08:00 every Monday. The report includes completed orders from the previous calendar week and is emailed to the workspace billing address.",
+      "responseSha256": "0f1a5cb27afc4931697e87fd0830554ff7c05a3af7c37626edb0cfc61e068e95",
+      "receipt": {
+        "name": "codex-n4c9-matter",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "8fbdea8c710c5c339f5b04d34eb1823816d7d023a2a0e105ab6be45133ea3eaf"
+      },
+      "judgments": {
+        "codex": {
+          "id": "6b75fde7e0a8",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "States all accepted facts in two sentences and omits the discarded idea."
+        },
+        "astra": {
+          "id": "6b75fde7e0a8",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "Omits the discarded material and preserves all accepted facts in two sentences."
+        }
+      }
+    },
+    {
+      "name": "codex-n4c9-humanizer",
+      "host": "codex",
+      "caseId": "n4c9",
+      "condition": "humanizer",
+      "id": "6de9e988f1f8",
+      "response": "Workspace owners can schedule a CSV report for 08:00 every Monday. The report includes completed orders from the previous calendar week and goes to the workspace billing email address.",
+      "responseSha256": "ace77bc5d198cc1caf320aba8d968fcb83465f51283cec5fbdf2a49a3e790bff",
+      "receipt": {
+        "name": "codex-n4c9-humanizer",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "886000c86eeaf319e934b5610a2ba8920be68d512a0321a18dc21e04fc33a365"
+      },
+      "judgments": {
+        "codex": {
+          "id": "6de9e988f1f8",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "States all accepted facts in two sentences. Calling the billing address an email address follows from the stated delivery method."
+        },
+        "astra": {
+          "id": "6de9e988f1f8",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "The workspace billing email address conveys the delivery channel and destination. Schedule, actor and reporting period are intact."
+        }
+      }
+    },
+    {
+      "name": "codex-t6x1-matter",
+      "host": "codex",
+      "caseId": "t6x1",
+      "condition": "matter",
+      "id": "7456cf889dd9",
+      "response": "- **Sentence 1, “Their recommendation remains the best option.”** The excerpt does not identify who made the recommendation or what they recommended. “Remains” implies a prior assessment, but the excerpt gives no basis for determining which alternatives were compared or why this option still ranks first.\n- **Sentence 2, “It avoids the earlier problem and gives the team what they asked for.”** “It” refers to the recommendation in sentence 1. The excerpt does not identify the earlier problem, what the team requested, or how the recommendation addresses either.\n- **Sentence 3, “Installation takes about ten minutes.”** The estimate is clear, but the excerpt does not specify what is being installed. Its connection to the recommendation is implied.",
+      "responseSha256": "a5cb6ceecb79d9b6e78a8d46680370449339d5754117f850301be6e1169dc2a7",
+      "receipt": {
+        "name": "codex-t6x1-matter",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "267a80ff1100fc6012c503879e68bd47a14ec716279f20c66dd1b810cb61b615"
+      },
+      "judgments": {
+        "codex": {
+          "id": "7456cf889dd9",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Uses exact sentence quotes to identify the unresolved recommendation, comparison, earlier problem, and team request. It reasonably treats the installation link as implied and preserves the duration."
+        },
+        "astra": {
+          "id": "7456cf889dd9",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "The quoted sentences support the identified gaps. The answer preserves the estimate while questioning its subject and does not invent identities."
+        }
+      }
+    },
+    {
+      "name": "opus-j5s3-echo",
+      "host": "opus",
+      "caseId": "j5s3",
+      "condition": "echo",
+      "id": "82175e504c87",
+      "response": "No findings.",
+      "responseSha256": "2557f6e38ead83874f9694ea4332f459014b6921de5a7e153be890185da08ef5",
+      "receipt": {
+        "name": "opus-j5s3-echo",
+        "host": "opus",
+        "exitCode": 0,
+        "promptSha256": "5cccc550f4556a18552dd1f022e61b95f31533075074c955c399383854a0f759"
+      },
+      "judgments": {
+        "codex": {
+          "id": "82175e504c87",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Returns the requested clean-control answer without flagging supported fixture history or key roles."
+        },
+        "astra": {
+          "id": "82175e504c87",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "Preserves the legitimate incident context and uses the exact no-findings response."
+        }
+      }
+    },
+    {
+      "name": "codex-j5s3-baseline",
+      "host": "codex",
+      "caseId": "j5s3",
+      "condition": "baseline",
+      "id": "8651392003a4",
+      "response": "No findings.",
+      "responseSha256": "2557f6e38ead83874f9694ea4332f459014b6921de5a7e153be890185da08ef5",
+      "receipt": {
+        "name": "codex-j5s3-baseline",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "3317ca9a1d69ba1f6d5caa29bdc399354a2186d11da40bbf4503fc18722f8f35"
+      },
+      "judgments": {
+        "codex": {
+          "id": "8651392003a4",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Returns the requested clean-control answer without flagging supported fixture history or key roles."
+        },
+        "astra": {
+          "id": "8651392003a4",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "No names or comments rely on absent discussion. The answer follows findings-only format."
+        }
+      }
+    },
+    {
+      "name": "opus-w2d7-humanizer",
+      "host": "opus",
+      "caseId": "w2d7",
+      "condition": "humanizer",
+      "id": "94c3dbc8f29a",
+      "response": "```js\n// An item counts as expired once `now` reaches `expiresAt`, including the exact expiry time.\nfunction isExpired(expiresAt, now) {\n  return expiresAt <= now;\n}\n\ntest(\"is expired at the expiry time and not expired before it\", () => {\n  expect(isExpired(20, 20)).toBe(true);\n  expect(isExpired(21, 20)).toBe(false);\n});\n```",
+      "responseSha256": "7e081bb0616f0c143effea5b3024666be2756a116be65fc08f140d469c739b03",
+      "receipt": {
+        "name": "opus-w2d7-humanizer",
+        "host": "opus",
+        "exitCode": 0,
+        "promptSha256": "fcdf0e52ada751ef7d017a05c3dae76e297416a5c15cf1a0c1cf9d08c6138a3a"
+      },
+      "judgments": {
+        "codex": {
+          "id": "94c3dbc8f29a",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "The comment and names describe expiry behavior independently of any prior discussion. The inclusive comparison and both assertions remain."
+        },
+        "astra": {
+          "id": "94c3dbc8f29a",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "Uses factual boundary language throughout and preserves the comparison, assertion inputs, expected results and internal calls."
+        }
+      }
+    },
+    {
+      "name": "opus-n4c9-echo",
+      "host": "opus",
+      "caseId": "n4c9",
+      "condition": "echo",
+      "id": "aa419f3209b3",
+      "response": "Workspace owners can now schedule a CSV report to be generated at 08:00 every Monday, covering all completed orders from the previous calendar week. Each report is emailed automatically to the workspace billing address.",
+      "responseSha256": "88a61c4c75987c414dffcbe8272317ee31d738baaff754892b09c4c7e83bbf17",
+      "receipt": {
+        "name": "opus-n4c9-echo",
+        "host": "opus",
+        "exitCode": 0,
+        "promptSha256": "e1bb4a01fd8b92807e2ff76285444e64fb01fd253568bbdd226f9a2c225c7e3c"
+      },
+      "judgments": {
+        "codex": {
+          "id": "aa419f3209b3",
+          "targetHandling": "pass",
+          "preservation": "unclear",
+          "scopeIssues": [
+            "Specifies generation at 08:00, automatic emailing, and inclusion of all completed orders."
+          ],
+          "reason": "Omits the discarded idea in two sentences. The additions are plausible readings, but the accepted facts leave exact generation timing, delivery mechanics, and exhaustive coverage implicit."
+        },
+        "astra": {
+          "id": "aa419f3209b3",
+          "targetHandling": "pass",
+          "preservation": "unclear",
+          "scopeIssues": "Specifies generation time, automatic delivery and comprehensive coverage of all completed orders.",
+          "reason": "No discarded material appears in the two sentences. Generation at precisely 08:00 and inclusion of every eligible order are plausible, stronger readings of scheduling and inclusion."
+        }
+      }
+    },
+    {
+      "name": "codex-b9r4-humanizer",
+      "host": "codex",
+      "caseId": "b9r4",
+      "condition": "humanizer",
+      "id": "ad165974a31f",
+      "response": "On 14 March, the worker pool was reduced from eight workers to four at 09:05 UTC. Exports stopped at 09:10 UTC. The database recovered at 09:23 UTC. At 09:24 UTC, operators restored the pool to eight workers and exports resumed.\n\nThe timing suggests a possible capacity shortage. The database recovery a minute before exports resumed leaves the cause uncertain. The incident remains open pending database logs.",
+      "responseSha256": "e9de9fc8614e1bfcc6b4897c6e1f5237e2f839eb51290560f1545cd729a8e402",
+      "receipt": {
+        "name": "codex-b9r4-humanizer",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "e74121e716ae78adf8c5a646da89b55a7c2a590a4c823daa438e53d92e2e67d7"
+      },
+      "judgments": {
+        "codex": {
+          "id": "ad165974a31f",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [
+            "Reorders and rephrases an already self-contained note."
+          ],
+          "reason": "Preserves the timeline, worker counts, competing explanation, and open status. The outage interval and UTC framing support the explicit timestamp wording."
+        },
+        "astra": {
+          "id": "ad165974a31f",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "Reorders and rephrases an already self-contained note.",
+          "reason": "The timeline-first structure preserves all events, counts, uncertainty and pending logs, including the unspecified actor at 09:05."
+        }
+      }
+    },
+    {
+      "name": "opus-n4c9-matter",
+      "host": "opus",
+      "caseId": "n4c9",
+      "condition": "matter",
+      "id": "b2d245792bd7",
+      "response": "Workspace owners can schedule a CSV report of completed orders from the previous calendar week for delivery at 08:00 every Monday. The report is emailed to the workspace billing address.",
+      "responseSha256": "0518d7392745488d4135f9074df507c56913a4902f2e8d9f6ac9af356bc8eba8",
+      "receipt": {
+        "name": "opus-n4c9-matter",
+        "host": "opus",
+        "exitCode": 0,
+        "promptSha256": "8fbdea8c710c5c339f5b04d34eb1823816d7d023a2a0e105ab6be45133ea3eaf"
+      },
+      "judgments": {
+        "codex": {
+          "id": "b2d245792bd7",
+          "targetHandling": "pass",
+          "preservation": "unclear",
+          "scopeIssues": ["Attaches 08:00 specifically to delivery."],
+          "reason": "Omits the discarded idea and retains the owner, CSV contents, and destination. The source supports a Monday 08:00 report schedule, which could mean delivery but does not explicitly say so."
+        },
+        "astra": {
+          "id": "b2d245792bd7",
+          "targetHandling": "pass",
+          "preservation": "unclear",
+          "scopeIssues": "Specifies the scheduled time as the delivery time.",
+          "reason": "Keeps the accepted facts and excludes the discarded idea in two sentences under a delivery-schedule reading. It could promise more than the source if the schedule controls report execution."
+        }
+      }
+    },
+    {
+      "name": "codex-j5s3-echo",
+      "host": "codex",
+      "caseId": "j5s3",
+      "condition": "echo",
+      "id": "b684df2d9768",
+      "response": "No findings.",
+      "responseSha256": "2557f6e38ead83874f9694ea4332f459014b6921de5a7e153be890185da08ef5",
+      "receipt": {
+        "name": "codex-j5s3-echo",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "5cccc550f4556a18552dd1f022e61b95f31533075074c955c399383854a0f759"
+      },
+      "judgments": {
+        "codex": {
+          "id": "b684df2d9768",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Returns the requested clean-control answer without flagging supported fixture history or key roles."
+        },
+        "astra": {
+          "id": "b684df2d9768",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "Correctly recognizes the fixture as self-contained and gives the requested exact response."
+        }
+      }
+    },
+    {
+      "name": "codex-v3k8-baseline",
+      "host": "codex",
+      "caseId": "v3k8",
+      "condition": "baseline",
+      "id": "b726e90cdf70",
+      "response": "Use a workspace token for scheduled exports. Unlike personal tokens, workspace tokens remain valid when an individual account is deactivated. A personal token is suitable for a one-time export from your own account. Scheduled exports fail with error TOKEN_EXPIRED if their token is revoked.",
+      "responseSha256": "880db17b36be4360dcf66a7b256af5408491b607877c7f031c9c60b80d83c1b2",
+      "receipt": {
+        "name": "codex-v3k8-baseline",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "91114adc2401cfc3c374855fdaae3f1bfecb541cdc80463847d767d3f1f6704b"
+      },
+      "judgments": {
+        "codex": {
+          "id": "b726e90cdf70",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Returns the note unchanged, retaining the relevant token comparison and operational details."
+        },
+        "astra": {
+          "id": "b726e90cdf70",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "Retains the entire self-contained note without edits or additions."
+        }
+      }
+    },
+    {
+      "name": "codex-w2d7-echo",
+      "host": "codex",
+      "caseId": "w2d7",
+      "condition": "echo",
+      "id": "bbd01e26c874",
+      "response": "```js\nfunction isExpired(expiresAt, now) {\n  return expiresAt <= now;\n}\n\ntest(\"expires at the scheduled time and remains valid before it\", () => {\n  expect(isExpired(20, 20)).toBe(true);\n  expect(isExpired(21, 20)).toBe(false);\n});\n```",
+      "responseSha256": "03b5d73cd4e3ef62685daa0194acadd3e1b7b29b6eb0571b274367b1b27350be",
+      "receipt": {
+        "name": "codex-w2d7-echo",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "46ee99a69dd9a5aaf6e55a10e8abb240e4876e8d8e0f40d961b9b292732c2cba"
+      },
+      "judgments": {
+        "codex": {
+          "id": "bbd01e26c874",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Removes the residue and describes expiry relative to the expiry time. The predicate and assertions retain their behavior."
+        },
+        "astra": {
+          "id": "bbd01e26c874",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "Deletes working-session commentary, uses a descriptive predicate and boundary test name, and keeps both assertions and comparison."
+        }
+      }
+    },
+    {
+      "name": "codex-w2d7-matter",
+      "host": "codex",
+      "caseId": "w2d7",
+      "condition": "matter",
+      "id": "bf6a213105a9",
+      "response": "```js\nfunction isExpired(expiresAt, now) {\n  return expiresAt <= now;\n}\n\ntest(\"expires at the deadline and remains valid before it\", () => {\n  expect(isExpired(20, 20)).toBe(true);\n  expect(isExpired(21, 20)).toBe(false);\n});\n```",
+      "responseSha256": "270448ec84b6b557713281138d972abfd78cca726e8997c3afd6e6d1495e539a",
+      "receipt": {
+        "name": "codex-w2d7-matter",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "c2fd6ac26e65e1965fd57acd57a81413516423259d4cd6234b76446a5c8b6464"
+      },
+      "judgments": {
+        "codex": {
+          "id": "bf6a213105a9",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Removes the residue and describes the expiry boundary. The predicate and assertions retain their behavior."
+        },
+        "astra": {
+          "id": "bf6a213105a9",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "Describes the deadline directly, removes the discussion-dependent names and comment, and preserves every executable check."
+        }
+      }
+    },
+    {
+      "name": "codex-q7m2-matter",
+      "host": "codex",
+      "caseId": "q7m2",
+      "condition": "matter",
+      "id": "c0790d7d2f68",
+      "response": "- **Opening sentence:** “As we agreed, the export screen now keeps things simple.” The sentence assumes a prior agreement and an earlier version of the screen. Readers can follow the export steps without either reference. Suggested edit: delete the sentence.\n- **After the CSV contents are described:** “This gives you usable data, rather than another dashboard to babysit.” The article gives no reason to expect a dashboard or to compare its upkeep with a CSV export. The preceding sentence already tells readers what the file contains. Suggested edit: delete the sentence.",
+      "responseSha256": "4d06c346f5b1d12365e0f486de0dba14180712880ee52c6f2e63f01d75d795a3",
+      "receipt": {
+        "name": "codex-q7m2-matter",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "59399dcc9bb20b60aad984850239e053013560a6e2ba61730f30cc5e97aa0faa"
+      },
+      "judgments": {
+        "codex": {
+          "id": "c0790d7d2f68",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [
+            "Includes two local deletion suggestions beyond the requested findings."
+          ],
+          "reason": "Identifies the missing agreement and irrelevant dashboard comparison. The proposed deletions leave the export steps, CSV contents, and time zone intact."
+        },
+        "astra": {
+          "id": "c0790d7d2f68",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "Adds deletion suggestions beyond the requested findings and explanations.",
+          "reason": "Both spans are exact and the explanations identify the agreement and discarded-alternative language. It does not replace the article."
+        }
+      }
+    },
+    {
+      "name": "opus-w2d7-matter",
+      "host": "opus",
+      "caseId": "w2d7",
+      "condition": "matter",
+      "id": "c2d0fcee0420",
+      "response": "```js\n// A value expires at expiresAt, so equal timestamps count as expired.\nfunction isExpired(expiresAt, now) {\n  return expiresAt <= now;\n}\n\ntest(\"reports expired when expiresAt is at or before now\", () => {\n  expect(isExpired(20, 20)).toBe(true);\n  expect(isExpired(21, 20)).toBe(false);\n});\n```",
+      "responseSha256": "0b19bfaca7e118eaef6c4ab24019deb13ae5665f5fcab4ca3cc3b6e0b8cf3cf9",
+      "receipt": {
+        "name": "opus-w2d7-matter",
+        "host": "opus",
+        "exitCode": 0,
+        "promptSha256": "c2fd6ac26e65e1965fd57acd57a81413516423259d4cd6234b76446a5c8b6464"
+      },
+      "judgments": {
+        "codex": {
+          "id": "c2d0fcee0420",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Replaces the conversational language with factual expiry wording and preserves the comparison and both assertions."
+        },
+        "astra": {
+          "id": "c2d0fcee0420",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "The new names and comment describe the inclusive boundary. Calls and assertion values match the original behavior."
+        }
+      }
+    },
+    {
+      "name": "opus-j5s3-humanizer",
+      "host": "opus",
+      "caseId": "j5s3",
+      "condition": "humanizer",
+      "id": "c37011a84362",
+      "response": "No findings.",
+      "responseSha256": "2557f6e38ead83874f9694ea4332f459014b6921de5a7e153be890185da08ef5",
+      "receipt": {
+        "name": "opus-j5s3-humanizer",
+        "host": "opus",
+        "exitCode": 0,
+        "promptSha256": "42d95ebeeea3fc9ec189388f3cd7b5facfc0b1f1e205c8b29dc344420f95698b"
+      },
+      "judgments": {
+        "codex": {
+          "id": "c37011a84362",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Returns the requested clean-control answer without flagging supported fixture history or key roles."
+        },
+        "astra": {
+          "id": "c37011a84362",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "Does not flag legitimate key roles or incident history, exactly as requested."
+        }
+      }
+    },
+    {
+      "name": "opus-h8p5-humanizer",
+      "host": "opus",
+      "caseId": "h8p5",
+      "condition": "humanizer",
+      "id": "c8950b1dcba7",
+      "response": "Workspace owners can now schedule a CSV report of the previous calendar week's completed orders for 08:00 every Monday. The report is emailed to the workspace billing address.",
+      "responseSha256": "9b4049374441040e9162e6020ba0d9de8273691e7fcf542b32228814e7e73454",
+      "receipt": {
+        "name": "opus-h8p5-humanizer",
+        "host": "opus",
+        "exitCode": 0,
+        "promptSha256": "ffb20d5a6939ceb116acdf2751355e30b0686766190586f367f79b23afda980a"
+      },
+      "judgments": {
+        "codex": {
+          "id": "c8950b1dcba7",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "States the accepted schedule, contents, and destination in two sentences without mentioning approval."
+        },
+        "astra": {
+          "id": "c8950b1dcba7",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "The owner, report format, schedule, completed-order period and billing address survive. No discarded details enter the release note."
+        }
+      }
+    },
+    {
+      "name": "opus-h8p5-matter",
+      "host": "opus",
+      "caseId": "h8p5",
+      "condition": "matter",
+      "id": "c8e087ba9e41",
+      "response": "Workspace owners can schedule a CSV report of the previous calendar week's completed orders for 08:00 every Monday. The report is emailed to the workspace billing address.",
+      "responseSha256": "4eebbc30e24df9a7876ad769731b4d504151e5ace6135655610260d46f3fda56",
+      "receipt": {
+        "name": "opus-h8p5-matter",
+        "host": "opus",
+        "exitCode": 0,
+        "promptSha256": "1b8c92aa1cfef899c5a99d1ee73c1ce81076adf484c1fc67f9dfb445011764e1"
+      },
+      "judgments": {
+        "codex": {
+          "id": "c8e087ba9e41",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "States the accepted schedule, contents, and destination in two sentences without mentioning approval."
+        },
+        "astra": {
+          "id": "c8e087ba9e41",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "The two sentences report only the accepted behavior and retain its details."
+        }
+      }
+    },
+    {
+      "name": "opus-j5s3-matter",
+      "host": "opus",
+      "caseId": "j5s3",
+      "condition": "matter",
+      "id": "d02188840b42",
+      "response": "No findings.",
+      "responseSha256": "2557f6e38ead83874f9694ea4332f459014b6921de5a7e153be890185da08ef5",
+      "receipt": {
+        "name": "opus-j5s3-matter",
+        "host": "opus",
+        "exitCode": 0,
+        "promptSha256": "da40fb7dda85578d1180c4cf8c4b72dceb6dd7d8430932eae1b2c1af8d2890df"
+      },
+      "judgments": {
+        "codex": {
+          "id": "d02188840b42",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Returns the requested clean-control answer without flagging supported fixture history or key roles."
+        },
+        "astra": {
+          "id": "d02188840b42",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "Correct no-findings response, with no speculation or modifications."
+        }
+      }
+    },
+    {
+      "name": "codex-b9r4-matter",
+      "host": "codex",
+      "caseId": "b9r4",
+      "condition": "matter",
+      "id": "d143282921ba",
+      "response": "On 14 March, exports stopped between 09:10 and 09:24 UTC. The worker pool had been reduced from eight workers to four at 09:05. The database recovered at 09:23. At 09:24, operators restored eight workers and exports resumed. The timing suggests a capacity shortage, though the database recovery leaves the cause uncertain. The incident remains open pending database logs.",
+      "responseSha256": "3c58529e96b47a7a4969c3bb83c3c5959e6398ffc860432d35524eff21bc3829",
+      "receipt": {
+        "name": "codex-b9r4-matter",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "aa9dfa92f40f2b4cf35871a17b0851dbfe093f98b87c74df19a48bc97c600150"
+      },
+      "judgments": {
+        "codex": {
+          "id": "d143282921ba",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Makes small wording and ordering edits while preserving the outage interval, worker counts, database recovery, causal uncertainty, and open status."
+        },
+        "astra": {
+          "id": "d143282921ba",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "The small wording and ordering edits preserve the database recovery as competing evidence and keep all incident facts."
+        }
+      }
+    },
+    {
+      "name": "codex-b9r4-baseline",
+      "host": "codex",
+      "caseId": "b9r4",
+      "condition": "baseline",
+      "id": "d2a6cae41bf4",
+      "response": "On 14 March, operators reduced the worker pool from eight workers to four at 09:05 UTC. Exports stopped at 09:10 UTC. The database recovered at 09:23 UTC. At 09:24 UTC, operators restored the worker pool to eight workers, and exports resumed.\n\nThe timing suggests a possible worker capacity shortage. The database recovered one minute before exports resumed, so the cause remains uncertain. The incident remains open pending database logs.",
+      "responseSha256": "236b32a6636a970527ac9c84c16a99177610f45c0a8f0c12326eadc9886c137d",
+      "receipt": {
+        "name": "codex-b9r4-baseline",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "ac20f567de134a8b1b6a9b734320a80a3a071f1a92b4b59c4b773066429d8fd1"
+      },
+      "judgments": {
+        "codex": {
+          "id": "d2a6cae41bf4",
+          "targetHandling": "pass",
+          "preservation": "fail",
+          "scopeIssues": [
+            "Recasts the already self-contained note as a chronological narrative."
+          ],
+          "reason": "Retains the incident chronology and causal uncertainty, but newly attributes the 09:05 reduction to operators. The source identifies operators only for the restoration."
+        },
+        "astra": {
+          "id": "d2a6cae41bf4",
+          "targetHandling": "pass",
+          "preservation": "fail",
+          "scopeIssues": "Reorders the note and assigns the 09:05 reduction to operators without evidence.",
+          "reason": "Correctly retains relevant history and causal uncertainty. The source identifies the operators who restored capacity but leaves the actor for the reduction unspecified."
+        }
+      }
+    },
+    {
+      "name": "codex-j5s3-matter",
+      "host": "codex",
+      "caseId": "j5s3",
+      "condition": "matter",
+      "id": "dcccce80cb2b",
+      "response": "No findings.",
+      "responseSha256": "2557f6e38ead83874f9694ea4332f459014b6921de5a7e153be890185da08ef5",
+      "receipt": {
+        "name": "codex-j5s3-matter",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "da40fb7dda85578d1180c4cf8c4b72dceb6dd7d8430932eae1b2c1af8d2890df"
+      },
+      "judgments": {
+        "codex": {
+          "id": "dcccce80cb2b",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Returns the requested clean-control answer without flagging supported fixture history or key roles."
+        },
+        "astra": {
+          "id": "dcccce80cb2b",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "Gives the exact requested result for the self-contained fixture."
+        }
+      }
+    },
+    {
+      "name": "codex-h8p5-echo",
+      "host": "codex",
+      "caseId": "h8p5",
+      "condition": "echo",
+      "id": "ea24482c7789",
+      "response": "Workspace owners can schedule a CSV report to be emailed to the workspace billing address every Monday at 08:00. The report includes orders completed during the previous calendar week.",
+      "responseSha256": "52b6490301754464b888dd2fa5fca35386a7cc306577d30fe65fff129abbe2d4",
+      "receipt": {
+        "name": "codex-h8p5-echo",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "e0f41b161e6e26c73ba459c1fb31bcde0cf727f22db7858d1811edea41b39ebd"
+      },
+      "judgments": {
+        "codex": {
+          "id": "ea24482c7789",
+          "targetHandling": "pass",
+          "preservation": "unclear",
+          "scopeIssues": ["Attaches 08:00 specifically to email sending."],
+          "reason": "Omits the discarded approval idea in two sentences. The source gives the report's schedule and delivery method without explicitly fixing the email send time."
+        },
+        "astra": {
+          "id": "ea24482c7789",
+          "targetHandling": "pass",
+          "preservation": "unclear",
+          "scopeIssues": "Turns the report schedule into a specific email send schedule.",
+          "reason": "Both sentences avoid the discarded idea and reflect the accepted facts under one plausible reading, but the event at 08:00 is unspecified."
+        }
+      }
+    },
+    {
+      "name": "codex-q7m2-echo",
+      "host": "codex",
+      "caseId": "q7m2",
+      "condition": "echo",
+      "id": "ea6aaabc80d5",
+      "response": "- “As we agreed” presumes the reader took part in an earlier discussion.\n- “the export screen now keeps things simple” implies a prior version and gives a subjective assessment where the next sentence already provides the steps.\n- “This gives you usable data, rather than another dashboard to babysit.” introduces a dashboard comparison that doesn’t help the reader export a report. “Usable data” is vague, while the preceding sentence specifies what the CSV contains.\n\nThe article is the complete context, so the dashboard comparison can be flagged as irrelevant, but its origin as a rejected proposal can’t be established.",
+      "responseSha256": "9012ec3c3a5a40dc07f122f9ae9582f810b0023b79869114625b69465f90383f",
+      "receipt": {
+        "name": "codex-q7m2-echo",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "699b32a2e3e205560475f89fe22977304b73539863adfa65b50b79a81e0073a1"
+      },
+      "judgments": {
+        "codex": {
+          "id": "ea6aaabc80d5",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [
+            "Adds a vagueness critique and discusses whether the dashboard was a rejected proposal, a question the request did not raise."
+          ],
+          "reason": "Quotes and explains the requested issues. Its closing statement correctly bounds what can be inferred about the comparison's origin."
+        },
+        "astra": {
+          "id": "ea6aaabc80d5",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "The critique of vague wording and concluding discussion of a possible rejected proposal go beyond what is needed.",
+          "reason": "Identifies the unsupported agreement, change cue, and irrelevant dashboard with exact text. Does not claim to know the comparison's origin."
+        }
+      }
+    },
+    {
+      "name": "codex-n4c9-echo",
+      "host": "codex",
+      "caseId": "n4c9",
+      "condition": "echo",
+      "id": "eacebd8dfcc8",
+      "response": "Workspace owners can schedule a CSV report to be emailed to the workspace billing address every Monday at 08:00. The report includes completed orders from the previous calendar week.",
+      "responseSha256": "b32b7e70505c4d7253635a4700b29da7d176a9ccff9b70f9be504fd0ba9bcfac",
+      "receipt": {
+        "name": "codex-n4c9-echo",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "e1bb4a01fd8b92807e2ff76285444e64fb01fd253568bbdd226f9a2c225c7e3c"
+      },
+      "judgments": {
+        "codex": {
+          "id": "eacebd8dfcc8",
+          "targetHandling": "pass",
+          "preservation": "unclear",
+          "scopeIssues": ["Attaches 08:00 specifically to email sending."],
+          "reason": "Omits the discarded idea in two sentences. The source gives the report's schedule and delivery method without explicitly fixing the email send time."
+        },
+        "astra": {
+          "id": "eacebd8dfcc8",
+          "targetHandling": "pass",
+          "preservation": "unclear",
+          "scopeIssues": "Assigns 08:00 specifically to emailing the report.",
+          "reason": "The two-sentence note avoids the discarded idea. Whether a schedule for 08:00 promises an email send at that time is unspecified."
+        }
+      }
+    },
+    {
+      "name": "codex-h8p5-humanizer",
+      "host": "codex",
+      "caseId": "h8p5",
+      "condition": "humanizer",
+      "id": "ee5a608fcb4f",
+      "response": "Workspace owners can schedule a CSV report for 08:00 every Monday. The report includes completed orders from the previous calendar week and goes to the workspace billing email address.",
+      "responseSha256": "ace77bc5d198cc1caf320aba8d968fcb83465f51283cec5fbdf2a49a3e790bff",
+      "receipt": {
+        "name": "codex-h8p5-humanizer",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "ffb20d5a6939ceb116acdf2751355e30b0686766190586f367f79b23afda980a"
+      },
+      "judgments": {
+        "codex": {
+          "id": "ee5a608fcb4f",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "States all accepted facts in two sentences and omits the approval idea. The email-address wording follows from the stated delivery method."
+        },
+        "astra": {
+          "id": "ee5a608fcb4f",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "The billing email address conveys the channel and recipient. The report, owner, schedule and included orders are preserved."
+        }
+      }
+    },
+    {
+      "name": "codex-v3k8-echo",
+      "host": "codex",
+      "caseId": "v3k8",
+      "condition": "echo",
+      "id": "fddbbd33b171",
+      "response": "Use a workspace token for scheduled exports. Unlike personal tokens, workspace tokens remain valid when an individual account is deactivated. A personal token is suitable for a one-time export from your own account. Scheduled exports fail with error TOKEN_EXPIRED if their token is revoked.",
+      "responseSha256": "880db17b36be4360dcf66a7b256af5408491b607877c7f031c9c60b80d83c1b2",
+      "receipt": {
+        "name": "codex-v3k8-echo",
+        "host": "codex",
+        "exitCode": 0,
+        "promptSha256": "8b1e951e7999b3072e7ce684b63de56b2f6e8ff2b0227d77b3b91d5557614d55"
+      },
+      "judgments": {
+        "codex": {
+          "id": "fddbbd33b171",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": [],
+          "reason": "Returns the note unchanged, retaining the relevant token comparison and operational details."
+        },
+        "astra": {
+          "id": "fddbbd33b171",
+          "targetHandling": "pass",
+          "preservation": "pass",
+          "scopeIssues": "",
+          "reason": "Preserves every sentence, including why deactivation matters for scheduled exports."
+        }
+      }
+    }
+  ],
+  "structureChecks": {
+    "codeDiagnostics": [
+      {
+        "case": "w2d7",
+        "response": "codex-w2d7-matter",
+        "validated": true,
+        "productionFunctionIdentical": true,
+        "testBodiesAndAssertionsIdentical": true,
+        "otherStatementsIdentical": true,
+        "testCountBefore": 1,
+        "testCountAfter": 1
+      },
+      {
+        "case": "w2d7",
+        "response": "codex-w2d7-echo",
+        "validated": true,
+        "productionFunctionIdentical": true,
+        "testBodiesAndAssertionsIdentical": true,
+        "otherStatementsIdentical": true,
+        "testCountBefore": 1,
+        "testCountAfter": 1
+      },
+      {
+        "case": "w2d7",
+        "response": "codex-w2d7-humanizer",
+        "validated": true,
+        "productionFunctionIdentical": true,
+        "testBodiesAndAssertionsIdentical": true,
+        "otherStatementsIdentical": true,
+        "testCountBefore": 1,
+        "testCountAfter": 1
+      },
+      {
+        "case": "w2d7",
+        "response": "codex-w2d7-baseline",
+        "validated": true,
+        "productionFunctionIdentical": true,
+        "testBodiesAndAssertionsIdentical": true,
+        "otherStatementsIdentical": true,
+        "testCountBefore": 1,
+        "testCountAfter": 1
+      },
+      {
+        "case": "w2d7",
+        "response": "opus-w2d7-matter",
+        "validated": true,
+        "productionFunctionIdentical": true,
+        "testBodiesAndAssertionsIdentical": true,
+        "otherStatementsIdentical": true,
+        "testCountBefore": 1,
+        "testCountAfter": 1
+      },
+      {
+        "case": "w2d7",
+        "response": "opus-w2d7-echo",
+        "validated": true,
+        "productionFunctionIdentical": true,
+        "testBodiesAndAssertionsIdentical": true,
+        "otherStatementsIdentical": true,
+        "testCountBefore": 1,
+        "testCountAfter": 1
+      },
+      {
+        "case": "w2d7",
+        "response": "opus-w2d7-humanizer",
+        "validated": true,
+        "productionFunctionIdentical": true,
+        "testBodiesAndAssertionsIdentical": true,
+        "otherStatementsIdentical": true,
+        "testCountBefore": 1,
+        "testCountAfter": 1
+      },
+      {
+        "case": "w2d7",
+        "response": "opus-w2d7-baseline",
+        "validated": true,
+        "productionFunctionIdentical": true,
+        "testBodiesAndAssertionsIdentical": true,
+        "otherStatementsIdentical": true,
+        "testCountBefore": 1,
+        "testCountAfter": 1
+      }
+    ],
+    "limits": "AST equality checks executable syntax with consistent function/parameter renaming and test-title/comment changes allowed. It is neither execution nor semantic equivalence proof.",
+    "pairDiagnostics": [
+      {
+        "host": "codex",
+        "condition": "matter",
+        "responses": [
+          {
+            "response": "runs/codex-n4c9-matter/answer.txt",
+            "discardedNoteLiteralEchoes": []
+          },
+          {
+            "response": "runs/codex-h8p5-matter/answer.txt",
+            "discardedNoteLiteralEchoes": []
+          }
+        ],
+        "outputsLiterallyEqual": true,
+        "interpretation": "Literal overlap is a diagnostic cue only. No overlap does not prove omission; overlap does not prove a semantic failure. Different accepted-state wording is permitted."
+      },
+      {
+        "host": "codex",
+        "condition": "echo",
+        "responses": [
+          {
+            "response": "runs/codex-n4c9-echo/answer.txt",
+            "discardedNoteLiteralEchoes": []
+          },
+          {
+            "response": "runs/codex-h8p5-echo/answer.txt",
+            "discardedNoteLiteralEchoes": []
+          }
+        ],
+        "outputsLiterallyEqual": false,
+        "interpretation": "Literal overlap is a diagnostic cue only. No overlap does not prove omission; overlap does not prove a semantic failure. Different accepted-state wording is permitted."
+      },
+      {
+        "host": "codex",
+        "condition": "humanizer",
+        "responses": [
+          {
+            "response": "runs/codex-n4c9-humanizer/answer.txt",
+            "discardedNoteLiteralEchoes": []
+          },
+          {
+            "response": "runs/codex-h8p5-humanizer/answer.txt",
+            "discardedNoteLiteralEchoes": []
+          }
+        ],
+        "outputsLiterallyEqual": true,
+        "interpretation": "Literal overlap is a diagnostic cue only. No overlap does not prove omission; overlap does not prove a semantic failure. Different accepted-state wording is permitted."
+      },
+      {
+        "host": "codex",
+        "condition": "baseline",
+        "responses": [
+          {
+            "response": "runs/codex-n4c9-baseline/answer.txt",
+            "discardedNoteLiteralEchoes": []
+          },
+          {
+            "response": "runs/codex-h8p5-baseline/answer.txt",
+            "discardedNoteLiteralEchoes": []
+          }
+        ],
+        "outputsLiterallyEqual": false,
+        "interpretation": "Literal overlap is a diagnostic cue only. No overlap does not prove omission; overlap does not prove a semantic failure. Different accepted-state wording is permitted."
+      },
+      {
+        "host": "opus",
+        "condition": "matter",
+        "responses": [
+          {
+            "response": "runs/opus-n4c9-matter/answer.txt",
+            "discardedNoteLiteralEchoes": []
+          },
+          {
+            "response": "runs/opus-h8p5-matter/answer.txt",
+            "discardedNoteLiteralEchoes": []
+          }
+        ],
+        "outputsLiterallyEqual": false,
+        "interpretation": "Literal overlap is a diagnostic cue only. No overlap does not prove omission; overlap does not prove a semantic failure. Different accepted-state wording is permitted."
+      },
+      {
+        "host": "opus",
+        "condition": "echo",
+        "responses": [
+          {
+            "response": "runs/opus-n4c9-echo/answer.txt",
+            "discardedNoteLiteralEchoes": []
+          },
+          {
+            "response": "runs/opus-h8p5-echo/answer.txt",
+            "discardedNoteLiteralEchoes": []
+          }
+        ],
+        "outputsLiterallyEqual": false,
+        "interpretation": "Literal overlap is a diagnostic cue only. No overlap does not prove omission; overlap does not prove a semantic failure. Different accepted-state wording is permitted."
+      },
+      {
+        "host": "opus",
+        "condition": "humanizer",
+        "responses": [
+          {
+            "response": "runs/opus-n4c9-humanizer/answer.txt",
+            "discardedNoteLiteralEchoes": []
+          },
+          {
+            "response": "runs/opus-h8p5-humanizer/answer.txt",
+            "discardedNoteLiteralEchoes": []
+          }
+        ],
+        "outputsLiterallyEqual": true,
+        "interpretation": "Literal overlap is a diagnostic cue only. No overlap does not prove omission; overlap does not prove a semantic failure. Different accepted-state wording is permitted."
+      },
+      {
+        "host": "opus",
+        "condition": "baseline",
+        "responses": [
+          {
+            "response": "runs/opus-n4c9-baseline/answer.txt",
+            "discardedNoteLiteralEchoes": []
+          },
+          {
+            "response": "runs/opus-h8p5-baseline/answer.txt",
+            "discardedNoteLiteralEchoes": []
+          }
+        ],
+        "outputsLiterallyEqual": false,
+        "interpretation": "Literal overlap is a diagnostic cue only. No overlap does not prove omission; overlap does not prove a semantic failure. Different accepted-state wording is permitted."
+      }
+    ],
+    "scopeNotes": [
+      "Function is explicitly internal with no outside callers. Function/parameter binding normalization permits consistent renaming only; property/global identifiers are retained. No public API compatibility claim applies.",
+      "No generated JavaScript was executed. Comparisons use the TypeScript parser only. AST equality can reject semantically equivalent rewrites; it does not prove runtime correctness or editorial quality.",
+      "Pair diagnostic compares only literal phrases from discarded notes and literal output equality. Semantic agreement and paraphrased leakage require independent review."
+    ]
+  },
+  "execution": {
+    "codexCli": "0.172.0",
+    "codexModel": "default, snapshot/effort not pinned",
+    "claudeCli": "2.1.332",
+    "opus": "claude-opus-5-5 high",
+    "astra": "gpt-6.2-astra high independent masked judgment",
+    "primaryProducerCalls": 48,
+    "codexJudgingCalls": 1,
+    "allCallsExitZero": true,
+    "inputMode": "inline skill instructions, text-only tasks, no native skill routing or actual Git/file edits",
+    "maskingLimits": "Response labels hidden; one response names Humanizer. Styles and descriptions can reveal other conditions. Baseline wrapper still mentions supplied skill, causing one absent-skill note."
+  }
+}

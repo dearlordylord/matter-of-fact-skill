@@ -46,6 +46,16 @@ misread a locally understandable reference or strengthen a claim while rewriting
 it. Check the meaning of proposed edits. No superiority over a direct review
 prompt is claimed.
 
+## Research
+
+- [Comparison with No Negative Echo and Humanizer](research/head-to-head.md)
+- [Related skills and approaches](research/prior-art.md)
+- [Skill validation](research/skill-validation/README.md)
+
+The published evaluation cases are synthetic. They do not contain private work
+artifacts. Findings describe the checked versions and do not establish universal
+accuracy or superiority.
+
 ## License
 
 [MIT](LICENSE).

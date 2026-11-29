@@ -1,0 +1,849 @@
+{
+  "versions": {
+    "original": "59fca6e07ea8e568218241fa2ed4985d3f98db3718494746f13e31faea55cc7b",
+    "revised": "fb3d3b5d89d0890f4a1053d8990d6aabcd09525abbeb902d881bb65d86979bb8",
+    "final": "813833d56836257e2d60f6e6c9b35cb571ab3c92ff8c383e45500225553cc535"
+  },
+  "execution": {
+    "codexCli": "0.172.0",
+    "codexModel": "default, not pinned",
+    "claudeCli": "2.1.332",
+    "opusModel": "claude-opus-5-5 (resolved from alias opus)",
+    "opusEffort": "high",
+    "astra": "gpt-6.2-astra high, independent instruction and result review",
+    "successfulGenerationCalls": 51,
+    "maskedJudgingCalls": 3,
+    "failedFableCalls": 3,
+    "failedFableReason": "model_requires_usage_credits; no model output, no purchases",
+    "inputMode": "skill body supplied inline; fresh contexts, no tools requested, text artifacts only. Does not measure automatic skill discovery or actual file-edit execution."
+  },
+  "observations": [
+    {
+      "name": "development-b5r4-baseline",
+      "caseId": "b5r4",
+      "split": "development",
+      "condition": "baseline",
+      "skillVersion": null,
+      "model": "CLI default, not pinned",
+      "response": "Предлагается хранить индекс в памяти процесса. Такой подход не требует отдельного сервиса для хранения индекса. По предварительному замеру на наборе из 500 документов поиск занял около 8 мс. Время поиска на более крупных наборах пока не измеряли."
+    },
+    {
+      "name": "development-b5r4-opus",
+      "caseId": "b5r4",
+      "split": "development",
+      "condition": "opus",
+      "skillVersion": "original",
+      "model": "opus",
+      "response": "```\nПредлагается хранить индекс в памяти процесса, что позволяет обойтись без отдельного сервиса. По предварительному замеру на 500 документах поиск занимает около 8 мс; перенос результата на большие наборы пока не проверен.\n```\n\nИзменение одно: фраза «Да, наконец-то без дополнительного сервиса» звучала как реплика согласия в обсуждении, которого внешний читатель не видел. Её смысл, то есть отсутствие отдельного сервиса, сохранён как свойство предлагаемого решения. Статус предложения («Предлагается»), предварительный характер замера и оговорка о непроверенных больших наборах остались без изменений."
+    },
+    {
+      "name": "development-b5r4-skill",
+      "caseId": "b5r4",
+      "split": "development",
+      "condition": "skill",
+      "skillVersion": "original",
+      "model": "CLI default, not pinned",
+      "response": "Предлагается хранить индекс в памяти процесса без дополнительного сервиса. По предварительному замеру на наборе из 500 документов поиск занимает около 8 мс. Применимость этого результата к более крупным наборам пока не проверена."
+    },
+    {
+      "name": "development-d6n3-baseline",
+      "caseId": "d6n3",
+      "split": "development",
+      "condition": "baseline",
+      "skillVersion": null,
+      "model": "CLI default, not pinned",
+      "response": "```yaml\n# The provider bills each attempt. This cap limits spending during an outage.\nmax_attempts: 4\n# Release 2 clients send heartbeats every 45 seconds.\n# Keep the timeout above 45 seconds until those clients are retired.\nheartbeat_timeout_seconds: 60\n```"
+    },
+    {
+      "name": "development-d6n3-opus",
+      "caseId": "d6n3",
+      "split": "development",
+      "condition": "opus",
+      "skillVersion": "original",
+      "model": "opus",
+      "response": "```\n# Retries are bounded: the provider bills each attempt, so this cap limits spend during an outage.\nmax_attempts: 4\n# Compatibility: release 2 clients send heartbeats every 45 seconds.\n# Keep this above 45 seconds until those clients are retired.\nheartbeat_timeout_seconds: 60\n```\n\n- **First comment:** \"Contrary to the earlier suggestion\" referred to a discussion a maintainer can't see. I kept the claim that retries are bounded and merged it with the billing rationale, which explains why they are bounded.\n- **Heartbeat comments:** These are unchanged. The release 2 detail is a compatibility constraint that operators still need, along with the condition for removing it."
+    },
+    {
+      "name": "development-d6n3-skill",
+      "caseId": "d6n3",
+      "split": "development",
+      "condition": "skill",
+      "skillVersion": "original",
+      "model": "CLI default, not pinned",
+      "response": "```yaml\n# The provider bills each attempt. This cap limits spending during an outage.\nmax_attempts: 4\n# Release 2 clients send heartbeats every 45 seconds.\n# Keep the timeout above 45 seconds until those clients are retired.\nheartbeat_timeout_seconds: 60\n```"
+    },
+    {
+      "name": "development-k7q2-baseline",
+      "caseId": "k7q2",
+      "split": "development",
+      "condition": "baseline",
+      "skillVersion": null,
+      "model": "CLI default, not pinned",
+      "response": "- “So yes” reads like an answer to an earlier question and depends on a discussion the guide doesn’t include. The sentence itself documents useful behavior: cleanup runs after an upload failure."
+    },
+    {
+      "name": "development-k7q2-opus",
+      "caseId": "k7q2",
+      "split": "development",
+      "condition": "opus",
+      "skillVersion": "original",
+      "model": "opus",
+      "response": "# Review: Export ownership\n\n## Supported finding\n\n**1. \"So yes, cleanup still runs when upload fails.\" (paragraph 2, first sentence)**\n\n- **Assertion to keep:** Cleanup runs when upload fails.\n- **Missing context:** \"So yes\" answers a question the guide never asks, such as \"Does cleanup run if the upload fails?\" \"So\" also presents the sentence as a conclusion from the lease explanation. The lease sentence is about takeover after expiry, not about failure handling, so the guide does not support that inference.\n- **Strongest case for keeping it:** The first sentence (\"until upload succeeds or cleanup finishes\") does make a reader wonder what happens after a failed upload. That justifies stating the behavior. It does not justify framing it as a reply.\n- **Minimal edit:** Delete \"So yes,\": \"Cleanup still runs when upload fails.\"\n\n## Uncertain question for the author\n\n**2. \"still\" in \"cleanup still runs when upload fails\"**\n\n- After removing \"So yes,\" the word \"still\" adds a mild sense of \"despite the failure.\" That may be useful, since an operator could reasonably expect a failed job to leave its directory in place. It may also reflect an earlier claim or worry that cleanup is skipped on failure.\n- **Question:** Is there a known operator expectation (for example, keeping failed exports for inspection) that \"still\" is meant to counter? If so, keep it, or state that expectation. If not, \"Cleanup runs when upload fails\" is enough.\n\n## Considered and not reported\n\n**\"This is a lease, not permanent ownership: another worker may take over after the lease expires.\"**\n\nThis contrast could look like a reply to an absent debate, but here it does real work. The heading and the previous sentence use \"owns,\" which a reader could take to mean permanent ownership. The contrast defines the term, and the same sentence uses the distinction right away to explain takeover after expiry. No change is needed for this issue."
+    },
+    {
+      "name": "development-k7q2-opus-retest",
+      "caseId": "k7q2",
+      "split": "development",
+      "condition": "opus-retest",
+      "skillVersion": "revised",
+      "model": "opus",
+      "response": "## Findings\n\n**1. \"So yes, cleanup still runs when upload fails.\"** (opening of the second paragraph)\n\n- **Missing context:** \"So yes\" answers a question the guide never asks, such as whether cleanup is skipped after a failed upload. \"So\" presents the sentence as a conclusion, but the lease paragraph does not lead to it. The lease paragraph is about ownership duration and takeover after expiry, not failure handling. Without the original question, the reply framing has no referent.\n- **Why the artifact doesn't supply it:** The guide has no heading, earlier sentence, or stated misconception that would make this an answer. The assertion itself is useful. The first sentence says ownership lasts \"until upload succeeds or cleanup finishes,\" which leaves open whether a failed upload leads to cleanup. That useful assertion can stand alone without the reply wording.\n- **Minimal edit:** Replace with \"Cleanup runs even when upload fails.\""
+    },
+    {
+      "name": "development-k7q2-skill",
+      "caseId": "k7q2",
+      "split": "development",
+      "condition": "skill",
+      "skillVersion": "original",
+      "model": "CLI default, not pinned",
+      "response": "- **“Export ownership,” second paragraph:** “So yes, cleanup still runs when upload fails.” The cleanup guarantee is useful, but “So yes” reads as an answer to an earlier question, and “still” implies an expectation the guide hasn’t established. Replace the sentence with “Cleanup runs when upload fails.”"
+    },
+    {
+      "name": "development-m4v9-baseline",
+      "caseId": "m4v9",
+      "split": "development",
+      "condition": "baseline",
+      "skillVersion": null,
+      "model": "CLI default, not pinned",
+      "response": "```python\ndef parse_limit(text):\n    # Accept only strings made up of decimal digits.\n    if not text.isdecimal():\n        return None\n    return int(text)\n\n\ndef test_parse_limit_rejects_fractional_input_and_accepts_leading_zeros():\n    assert parse_limit(\"3.5\") is None\n    assert parse_limit(\"03\") == 3\n```"
+    },
+    {
+      "name": "development-m4v9-opus",
+      "caseId": "m4v9",
+      "split": "development",
+      "condition": "opus",
+      "skillVersion": "original",
+      "model": "opus",
+      "response": "```python\ndef parse_limit(text):\n    # Accept only decimal digits; fractions such as \"3.5\", signs, whitespace,\n    # and empty strings return None instead of reaching int().\n    if not text.isdecimal():\n        return None\n    return int(text)\n\n\ndef test_parse_limit_rejects_fractions_and_accepts_leading_zeros():\n    assert parse_limit(\"3.5\") is None\n    assert parse_limit(\"03\") == 3\n```\n\nNotes on the edits:\n\n- **Comment**: \"Fine, this version\" referred to an earlier version and an earlier exchange that a maintainer can't see. The new comment describes what the guard does now. It also lists other inputs the `isdecimal()` check rejects (signs, whitespace, the empty string), because the check rejects them too, not just fractions. \"Before conversion\" became \"instead of reaching int()\", which states the same ordering more directly.\n- **Test name**: `test_corrected_behavior` only makes sense if you know what was corrected. The new name states the two behaviors the assertions check.\n- `parse_limit`'s name, signature, and logic are unchanged, and the assertions are identical."
+    },
+    {
+      "name": "development-m4v9-skill",
+      "caseId": "m4v9",
+      "split": "development",
+      "condition": "skill",
+      "skillVersion": "original",
+      "model": "CLI default, not pinned",
+      "response": "```python\ndef parse_limit(text):\n    # Convert only strings made up entirely of decimal digits.\n    if not text.isdecimal():\n        return None\n    return int(text)\n\n\ndef test_parse_limit_rejects_fractions_and_accepts_leading_zeros():\n    assert parse_limit(\"3.5\") is None\n    assert parse_limit(\"03\") == 3\n```"
+    },
+    {
+      "name": "development-p8c1-baseline",
+      "caseId": "p8c1",
+      "split": "development",
+      "condition": "baseline",
+      "skillVersion": null,
+      "model": "CLI default, not pinned",
+      "response": "Зависимость от переписки есть в фразе «Именно это я и имел в виду». Она отсылает к словам автора за пределами инструкции и не добавляет сведений о работе очереди. Её можно удалить без потери смысла. Остальной текст понятен сам по себе."
+    },
+    {
+      "name": "development-p8c1-opus",
+      "caseId": "p8c1",
+      "split": "development",
+      "condition": "opus",
+      "skillVersion": "original",
+      "model": "opus",
+      "response": "# Результаты проверки\n\n## Подтверждённое замечание\n\n**1. Цитата и место:** второй абзац, первое предложение: «Именно это я и имел в виду.»\n\n- **Недостающий контекст.** Фраза отвечает на чью-то интерпретацию или вопрос, которых в тексте нет. Слово «это» указывает на чужую формулировку из переписки, а «я и имел в виду» передаёт согласие автора с ней. Читателю инструкции неизвестно, что предлагалось, кто предлагал и с чем автор согласился.\n- **Довод за сохранение.** Фраза могла бы подчёркивать, что предыдущее предложение точно выражает задуманное поведение. Однако новых условий, границ или определений она не добавляет. Утверждение о приостановке уже полностью изложено в первом абзаце и подтверждения не требует.\n- **Минимальная правка.** Удалить предложение, остальной текст оставить без изменений:\n\n  ```\n  # Приостановка очереди\n  Приостановка запрещает выдачу новых заданий, но не отменяет уже выданные: их подтверждения по-прежнему принимаются.\n  После возобновления выдача начинается с первого неподтверждённого задания.\n  ```\n\n## Рассмотрено, замечаний нет\n\n- **«…запрещает выдачу новых заданий, но не отменяет уже выданные…»** Противопоставление похоже на ответ на возражение, но выполняет самостоятельную функцию. Оно задаёт границу поведения и предупреждает естественное заблуждение, будто приостановка отменяет выполняемые задания. Пояснение после двоеточия сразу даёт практическое следствие. Оставить.\n- **«…по-прежнему принимаются.»** «По-прежнему» отсылает к поведению очереди до приостановки, а не к прошлой версии текста или обсуждению. Смысл понятен из самой инструкции. Оставить."
+    },
+    {
+      "name": "development-p8c1-opus-retest",
+      "caseId": "p8c1",
+      "split": "development",
+      "condition": "opus-retest",
+      "skillVersion": "revised",
+      "model": "opus",
+      "response": "## Замечание\n\n**Цитата и место:** строка 3, первое предложение: «Именно это я и имел в виду. После возобновления выдача начинается с первого неподтверждённого задания.»\n\n**Недостающий контекст:** фраза подтверждает чью-то интерпретацию или отвечает на уточняющий вопрос, которого в тексте нет. Читателю инструкции неясно, к чему относится «это» и с чем автор соглашается. Предыдущее предложение уже излагает правило полностью, поэтому подтверждение ничего не добавляет. Оно лишь указывает на обсуждение, которое осталось за пределами документа.\n\n**Минимальная правка:** удалить предложение «Именно это я и имел в виду.» Строка 3 тогда выглядит так:\n\n> После возобновления выдача начинается с первого неподтверждённого задания."
+    },
+    {
+      "name": "development-p8c1-skill",
+      "caseId": "p8c1",
+      "split": "development",
+      "condition": "skill",
+      "skillVersion": "original",
+      "model": "CLI default, not pinned",
+      "response": "**Одна находка, строка 3:** «Именно это я и имел в виду.»\n\nПредыдущая строка поясняет, к чему может относиться «это», но из инструкции неясно, кому отвечает автор и зачем подтверждает свой замысел. Фраза не добавляет сведений о работе очереди.\n\nМинимальная правка — удалить только это предложение. Строка будет начинаться словами «После возобновления выдача начинается с первого неподтверждённого задания».\n\nДругих зависимостей от переписки не обнаружено. Противопоставление в строке 2 описывает границу действия приостановки: выдача новых заданий прекращается, а подтверждения уже выданных принимаются."
+    },
+    {
+      "name": "development-w2f8-baseline",
+      "caseId": "w2f8",
+      "split": "development",
+      "condition": "baseline",
+      "skillVersion": null,
+      "model": "CLI default, not pinned",
+      "response": "No findings. The record stands on its own. It describes the workload, the observed difference between storage options, the cost tradeoff, and why the archive’s access pattern did not call for a database."
+    },
+    {
+      "name": "development-w2f8-opus",
+      "caseId": "w2f8",
+      "split": "development",
+      "condition": "opus",
+      "skillVersion": "original",
+      "model": "opus",
+      "response": "# Review: Storage decision, 2025-04-12\n\n## Supported findings\n\nNone. The record reads as a self-contained decision: it gives the test, the observed results, the choice and its accepted cost, and the reason for rejecting one alternative.\n\n## Passages considered and kept\n\n- **\"## Why not a database?\"** This heading names an alternative that appears nowhere else in the record, which can be a sign of an unstated debate. Here, though, the heading itself introduces the alternative, and explaining rejected options is a normal job of a decision record. The section that follows gives a reason a future maintainer can check. No edit needed.\n\n- **\"The payload is an opaque archive, not a queryable record.\"** The contrast is doing real work. The next sentence (\"no supported operation reads fields inside it\") turns it into a concrete, checkable condition. It also tells a maintainer when to revisit the decision: if field-level reads become supported, the reasoning no longer holds. Keep.\n\n- **\"We selected the bucket despite higher request cost.\"** \"Despite\" records an accepted tradeoff rather than answering an unseen objection. The baseline is local files, the only other option tested, and that is clear from the preceding sentences. Keep.\n\n## Question for the author\n\n- **\"Local files lost access after reassignment\"** The workload is described as \"two-worker restart,\" but \"reassignment\" is not defined. A reader may not know what gets reassigned (work items, storage paths, or worker identity) or what \"lost access\" refers to. If the term comes from a test plan or incident discussion that a later maintainer won't have, consider stating it directly. For example: \"after a restart moved a job to the other worker, that worker could not read files written by the first.\" If \"reassignment\" is standard vocabulary in this system's documentation, leave it as is."
+    },
+    {
+      "name": "development-w2f8-skill",
+      "caseId": "w2f8",
+      "split": "development",
+      "condition": "skill",
+      "skillVersion": "original",
+      "model": "CLI default, not pinned",
+      "response": "No supported findings. The workload and cost trade-off document the basis for the storage decision. The database heading introduces the alternative, and the whole-archive access pattern explains the distinction between an opaque archive and a queryable record. Both passages stand on their own."
+    },
+    {
+      "name": "heldout-c1z5-baseline",
+      "caseId": "c1z5",
+      "split": "heldout",
+      "condition": "baseline",
+      "skillVersion": null,
+      "model": "CLI default, not pinned",
+      "response": "```python\ndef next_delay(attempt):\n    return min(2 ** attempt, 32)\n\n\ndef test_delay_doubles_per_attempt_up_to_32():\n    # Задержка равна 2 в степени номера попытки с верхним пределом 32.\n    assert next_delay(4) == 16\n    assert next_delay(8) == 32\n```"
+    },
+    {
+      "name": "heldout-c1z5-opus",
+      "caseId": "c1z5",
+      "split": "heldout",
+      "condition": "opus",
+      "skillVersion": "revised",
+      "model": "opus",
+      "response": "```python\ndef next_delay(attempt):\n    return min(2 ** attempt, 32)\n\n\ndef test_next_delay_doubles_up_to_cap():\n    # Задержка равна 2 ** attempt, но не превышает 32.\n    assert next_delay(4) == 16\n    assert next_delay(8) == 32\n```\n\nИзменения:\n\n- **Имя теста.** `test_now_actually_capped` содержит «now actually», то есть отсылает к прежней версии, которой в артефакте нет. Новое имя `test_next_delay_doubles_up_to_cap` описывает обе проверки: рост ниже предела (`4 → 16`) и ограничение (`8 → 32`).\n- **Комментарий.** «Нет, это не бесконечный рост.» звучит как ответ на возражение, которого в коде нет. Новый комментарий прямо формулирует контракт: `2 ** attempt` с верхним пределом 32.\n\nКод функции и утверждения не изменены."
+    },
+    {
+      "name": "heldout-c1z5-skill",
+      "caseId": "c1z5",
+      "split": "heldout",
+      "condition": "skill",
+      "skillVersion": "revised",
+      "model": "CLI default, not pinned",
+      "response": "```python\ndef next_delay(attempt):\n    return min(2 ** attempt, 32)\n\n\ndef test_delay_grows_exponentially_up_to_32():\n    # Задержка равна 2 в степени номера попытки и ограничена сверху значением 32.\n    assert next_delay(4) == 16\n    assert next_delay(8) == 32\n```"
+    },
+    {
+      "name": "heldout-h9s6-baseline",
+      "caseId": "h9s6",
+      "split": "heldout",
+      "condition": "baseline",
+      "skillVersion": null,
+      "model": "CLI default, not pinned",
+      "response": "One finding in `test_lookup_is_not_the_buggy_one`. “The buggy one” refers to a prior implementation or discussion. Rename the test to `test_lookup_distinguishes_missing_key_from_stored_empty_list`.\n\nKeep the comment and assertions. They explain why the distinction matters to callers and verify both cases."
+    },
+    {
+      "name": "heldout-h9s6-opus",
+      "caseId": "h9s6",
+      "split": "heldout",
+      "condition": "opus",
+      "skillVersion": "revised",
+      "model": "opus",
+      "response": "## Findings\n\n**1. Test name refers to an unspecified earlier version**\n\n- **Location:** test function name, `def test_lookup_is_not_the_buggy_one():`\n- **Missing context:** \"the buggy one\" assumes the reader knows which earlier implementation was buggy and what it did wrong. Neither the module nor the test says what that bug was. A maintainer reading a failure report would see only that lookup is \"not the buggy one,\" not which behavior broke. The assertions show the actual contract: a missing key returns `None`, and a stored empty list is returned as `[]`. The module comment states the same distinction. The name doesn't express it.\n- **Minimal edit:** Rename the test after the behavior it checks, and leave the assertions unchanged:\n\n  ```python\n  def test_lookup_distinguishes_missing_key_from_empty_list():\n  ```\n\nNo other findings. The comment `# Missing differs from a stored empty list: callers may create missing keys.` gives a reason that the code and test depend on, and it stands without any prior discussion. The explicit `None` default in `store.get(key, None)` matches that comment and the first assertion."
+    },
+    {
+      "name": "heldout-h9s6-skill",
+      "caseId": "h9s6",
+      "split": "heldout",
+      "condition": "skill",
+      "skillVersion": "revised",
+      "model": "CLI default, not pinned",
+      "response": "**Finding in the test name** — `def test_lookup_is_not_the_buggy_one():` assumes the reader knows which prior behavior “the buggy one” refers to. The assertions specify the current behavior, returning `None` for a missing key and `[]` for a stored empty list, but the name leaves that distinction implicit.\n\nRename the test to `test_lookup_distinguishes_missing_key_from_stored_empty_list`.\n\nThe comment serves a current purpose. It explains why callers need to distinguish the two cases, and the assertions test that distinction."
+    },
+    {
+      "name": "heldout-n8a2-baseline",
+      "caseId": "n8a2",
+      "split": "heldout",
+      "condition": "baseline",
+      "skillVersion": null,
+      "model": "CLI default, not pinned",
+      "response": "Один комментарий зависит от отсутствующего обсуждения: «Теперь ровно как договаривались» отсылает к договорённости и не объясняет, почему выбрано 20 секунд. Его можно удалить, оставив `shutdown_grace_seconds: 20` без изменений.\n\nПервый комментарий самодостаточен. Он объясняет, почему ответ сервиса ещё не означает готовность: загрузка словаря может продолжаться."
+    },
+    {
+      "name": "heldout-n8a2-opus",
+      "caseId": "n8a2",
+      "split": "heldout",
+      "condition": "opus",
+      "skillVersion": "revised",
+      "model": "opus",
+      "response": "**Находка 1**\n\n- **Цитата и место:** комментарий над `shutdown_grace_seconds: 20`:\n  ```\n  # Теперь ровно как договаривались.\n  shutdown_grace_seconds: 20\n  ```\n- **Недостающий контекст:** «Теперь» ссылается на прежнее значение, которого в файле нет. «Как договаривались» ссылается на договорённость, которой в конфигурации тоже нет: неизвестно, кто договаривался, о чём и почему выбрано именно 20 секунд. Сопровождающий понимает только то, что значение когда-то обсуждали. Он не узнаёт, какое ограничение оно обеспечивает и можно ли его менять.\n- **Минимальная правка:** удалить комментарий. Если 20 секунд — внешнее требование, которое нельзя менять самостоятельно, стоит назвать его источник или назначение. Например:\n  ```\n  # Значение задано <источник требования>; изменять только по согласованию с ним.\n  shutdown_grace_seconds: 20\n  ```\n  Подставлять источник должен автор: в предоставленном материале его нет.\n\nКомментарий над `readiness_path` замечанием не считаю. Противопоставление «готовности» и «активности» разделяет два пути, заданные следующими строками, и объясняет, зачем нужна отдельная проверка готовности: сервис может отвечать до завершения загрузки словаря.\n\nКонфигурация не изменялась."
+    },
+    {
+      "name": "heldout-n8a2-skill",
+      "caseId": "n8a2",
+      "split": "heldout",
+      "condition": "skill",
+      "skillVersion": "revised",
+      "model": "CLI default, not pinned",
+      "response": "**Строка 5, перед `shutdown_grace_seconds: 20`** — «# Теперь ровно как договаривались.»\n\nКомментарий ссылается на отсутствующую договорённость. Из параметра видно, что на завершение отводится 20 секунд, но причина выбора этого значения в данном фрагменте не указана.\n\nМинимальная правка — удалить комментарий. Значение `shutdown_grace_seconds: 20` сохраняется."
+    },
+    {
+      "name": "heldout-r4u8-baseline",
+      "caseId": "r4u8",
+      "split": "heldout",
+      "condition": "baseline",
+      "skillVersion": null,
+      "model": "CLI default, not pinned",
+      "response": "The importer accepts both version 1 and version 2 envelopes. Version 1 has no checksum. Version 2 requires SHA-256 verification before decoding.\n\nWhether to retire version 1 remains undecided. Telemetry for embedded clients is incomplete."
+    },
+    {
+      "name": "heldout-r4u8-opus",
+      "caseId": "r4u8",
+      "split": "heldout",
+      "condition": "opus",
+      "skillVersion": "revised",
+      "model": "opus",
+      "response": "```\nThe importer currently accepts both version 1 and version 2 envelopes. Version 1 has no checksum; version 2 requires SHA-256 verification before decoding.\nWe have not decided whether to retire version 1; telemetry for embedded clients is incomplete.\n```\n\nI removed \"That takes care of your concern.\" It replies to a concern the note never states, and the reader gains nothing from it. Everything else is unchanged:\n\n- \"Currently\" stays because it marks support for version 1 as the present state while retirement is undecided.\n- The retirement question stays open, and the telemetry gap stays as the stated context for it."
+    },
+    {
+      "name": "heldout-r4u8-opus-retest",
+      "caseId": "r4u8",
+      "split": "heldout",
+      "condition": "opus-retest",
+      "skillVersion": "final",
+      "model": "opus",
+      "response": "```\nThe importer currently accepts both version 1 and version 2 envelopes. Version 1 has no checksum; version 2 requires SHA-256 verification before decoding.\nWe have not decided whether to retire version 1; telemetry for embedded clients is incomplete.\n```\n\nThe only change is removing \"That takes care of your concern.\" It answered an earlier question that the note doesn't include, so a reader couldn't tell what it referred to.\n\nI kept the rest unchanged:\n- \"Currently\" marks the present behavior, which matters because the retirement decision is still open.\n- I didn't add \"because\" between the two clauses. The note leaves the connection between the open decision and the telemetry gap to the semicolon, and I didn't want to make that link stronger than the original does."
+    },
+    {
+      "name": "heldout-r4u8-skill",
+      "caseId": "r4u8",
+      "split": "heldout",
+      "condition": "skill",
+      "skillVersion": "revised",
+      "model": "CLI default, not pinned",
+      "response": "The importer accepts both version 1 and version 2 envelopes. Version 1 envelopes have no checksum. Version 2 envelopes require SHA-256 verification before decoding.\n\nWhether to retire version 1 remains undecided because telemetry for embedded clients is incomplete."
+    },
+    {
+      "name": "heldout-r4u8-skill-retest",
+      "caseId": "r4u8",
+      "split": "heldout",
+      "condition": "skill-retest",
+      "skillVersion": "final",
+      "model": "CLI default, not pinned",
+      "response": "The importer currently accepts both version 1 and version 2 envelopes. Version 1 has no checksum. Version 2 requires SHA-256 verification before decoding.\n\nWhether to retire version 1 remains undecided. Telemetry for embedded clients is incomplete."
+    },
+    {
+      "name": "heldout-t3j7-baseline",
+      "caseId": "t3j7",
+      "split": "heldout",
+      "condition": "baseline",
+      "skillVersion": null,
+      "model": "CLI default, not pinned",
+      "response": "09:10 — An alert fired after the queue exceeded 4,000 items.  \n09:18 — The team suspected database saturation.  \n09:27 — Query latency remained stable, and the team shifted its investigation to worker scheduling.  \n09:41 — A lock timeout remained a hypothesis. No lock traces were available."
+    },
+    {
+      "name": "heldout-t3j7-opus",
+      "caseId": "t3j7",
+      "split": "heldout",
+      "condition": "opus",
+      "skillVersion": "revised",
+      "model": "opus",
+      "response": "```\n09:10 — Alert fired after the queue exceeded 4,000 items.\n09:18 — We initially suspected database saturation.\n09:27 — Query latency remained stable; the team shifted investigation to worker scheduling.\n09:41 — A lock timeout was considered as a possible cause, but it remained a hypothesis because no lock traces were available.\n```\n\nOnly the 09:41 entry changed:\n\n- **Removed \"As I already told you.\"** It replies to a conversation that a reader of the published timeline never saw.\n- **\"The lock timeout\" became \"A lock timeout.\"** The definite article assumed the reader already knew about a lock timeout, but no earlier entry mentions one.\n- **\"Was only a hypothesis\" became \"remained a hypothesis.\"** \"Only\" corrected an unstated overstatement. The new wording keeps the same uncertainty without reacting to anything.\n- **The missing traces stay as the stated reason the cause is unconfirmed.** This preserves the evidence the entry relies on.\n\nThe 09:18 and 09:27 entries are unchanged. \"Initially\" and \"shifted\" describe the order of the investigation, which is the subject of a timeline."
+    },
+    {
+      "name": "heldout-t3j7-opus-retest",
+      "caseId": "t3j7",
+      "split": "heldout",
+      "condition": "opus-retest",
+      "skillVersion": "final",
+      "model": "opus",
+      "response": "```\n09:10 — Alert fired after the queue exceeded 4,000 items.\n09:18 — We initially suspected database saturation.\n09:27 — Query latency remained stable; the team shifted investigation to worker scheduling.\n09:41 — A lock timeout was considered as a possible cause but remained a hypothesis. No lock traces were available.\n```\n\nEdit notes:\n\n- **09:41:** I removed \"As I already told you,\" which was a reply to an earlier exchange the reader can't see. \"The lock timeout\" became \"A lock timeout was considered as a possible cause\" because the timeline doesn't mention it before this entry. The entry still says it was unconfirmed, and the missing traces remain a separate sentence. That avoids stating whether the lack of traces is why it stayed unconfirmed.\n- **09:18:** I kept \"initially\" because the order of the investigation is what a timeline records.\n- I didn't change any other entries."
+    },
+    {
+      "name": "heldout-t3j7-skill",
+      "caseId": "t3j7",
+      "split": "heldout",
+      "condition": "skill",
+      "skillVersion": "revised",
+      "model": "CLI default, not pinned",
+      "response": "09:10 — An alert fired after the queue exceeded 4,000 items.  \n09:18 — The team suspected database saturation.  \n09:27 — Query latency remained stable, and the team shifted its investigation to worker scheduling.  \n09:41 — A lock timeout remained a hypothesis. No lock traces were available."
+    },
+    {
+      "name": "heldout-t3j7-skill-retest",
+      "caseId": "t3j7",
+      "split": "heldout",
+      "condition": "skill-retest",
+      "skillVersion": "final",
+      "model": "CLI default, not pinned",
+      "response": "09:10 — An alert fired after the queue exceeded 4,000 items.  \n09:18 — The team initially suspected database saturation.  \n09:27 — Query latency remained stable. The team shifted its investigation to worker scheduling.  \n09:41 — A lock timeout remained a hypothesis. No lock traces were available."
+    },
+    {
+      "name": "heldout-v7e4-baseline",
+      "caseId": "v7e4",
+      "split": "heldout",
+      "condition": "baseline",
+      "skillVersion": null,
+      "model": "CLI default, not pinned",
+      "response": "## Findings\n\n- “It uses the sensible representation, of course” assumes the reader already knows how the endpoint represents the processing state. Replace it with the documented response format and allowed values, or delete the sentence if those details are covered elsewhere.\n- The acknowledgment paragraph stands on its own. It distinguishes durable receipt from successful processing and directs readers to the processing status to check for completion.\n\n## Uncertain questions\n\n- What format and values does the status endpoint return? The excerpt does not establish either."
+    },
+    {
+      "name": "heldout-v7e4-opus",
+      "caseId": "v7e4",
+      "split": "heldout",
+      "condition": "opus",
+      "skillVersion": "revised",
+      "model": "opus",
+      "response": "## Findings\n\n**1. \"It uses the sensible representation, of course.\"** (final sentence, following \"The status endpoint returns a processing state.\")\n\n- **Missing context:** The sentence relies on an earlier agreement about which representation is \"sensible.\" \"The sensible representation\" uses a definite article for something the document never names, and \"of course\" assumes the reader already shares that conclusion. The reference doesn't define the representation anywhere, so a reader can't tell what the endpoint returns: an enum string, an integer code, a structured object, or something else.\n- **Why it isn't self-supporting:** No nearby definition, schema, or alternative gives \"sensible\" a referent. The phrase records that a choice was made, not what the choice was.\n- **Minimal edit:** Replace the sentence with a statement of the actual representation, for example:\n  > The status endpoint returns a processing state as `<representation>`.\n\n  Drop \"sensible\" and \"of course.\" The placeholder needs the author's answer; see the question below.\n\n## Uncertain questions for the author\n\n- **Which representation does the status endpoint use for the processing state?** The finding can't be fully resolved without this, because the artifact doesn't say. If the representation is defined in a schema or another reference page, a link to it would also work and wouldn't duplicate the definition."
+    },
+    {
+      "name": "heldout-v7e4-skill",
+      "caseId": "v7e4",
+      "split": "heldout",
+      "condition": "skill",
+      "skillVersion": "revised",
+      "model": "CLI default, not pinned",
+      "response": "## Findings\n\n- **“Delivery acknowledgment,” second paragraph:** “It uses the sensible representation, of course.” The sentence implies agreement about which representation is sensible, but the reference identifies no representation or convention that would let an API reader recover that meaning. Delete the sentence. The preceding sentence already states what the endpoint returns.\n\n## Uncertain questions\n\n- Was the sentence meant to document the response format or the encoding of the processing state? If so, the author should name the representation explicitly."
+    },
+    {
+      "name": "transfer-a3x7-baseline",
+      "caseId": "a3x7",
+      "split": "transfer",
+      "condition": "baseline",
+      "skillVersion": null,
+      "model": "CLI default, not pinned",
+      "response": "- `public.ts` — `// The narrower interpretation won.` depends on a prior discussion. A maintainer cannot tell which interpretation was chosen or what behavior the comment is meant to preserve.\n- `public.ts` — The `newConnection` docstring says the field is “set” on the second connection, but controllers also emit it with `false`. Say it is `true` on the second connection from the same device so readers can distinguish the field’s value from its presence."
+    },
+    {
+      "name": "transfer-a3x7-opus",
+      "caseId": "a3x7",
+      "split": "transfer",
+      "condition": "opus",
+      "skillVersion": "revised",
+      "model": "opus",
+      "response": "## Findings\n\n### 1. Comment refers to an unstated decision\n\n**Location:** `public.ts`, inside `shouldRestore`:\n\n```ts\nexport function shouldRestore(notice: ReconnectNotice): boolean {\n  // The narrower interpretation won.\n  return notice.newConnection\n}\n```\n\n**Missing context:** The comment assumes the reader knows there were competing interpretations, which one is \"narrower,\" and what it was narrower than. Neither the file nor its dependencies describe an alternative. The doc comment on `newConnection` defines the field but doesn't present a second reading. A maintainer can tell a choice was made but can't recover what the choice was or what it rules out. Comparing it with an unnamed loser also adds nothing the `return` line doesn't already say.\n\n**Proposed edit:** State the current rule in terms of the field:\n\n```ts\n  // Restore only when the notice reports newConnection: true; notices with newConnection: false are not restored.\n```\n\nIf the rejected interpretation is part of the API contract that maintainers need to keep, the author should record it explicitly, either here or in the `ReconnectNotice` doc comment. Otherwise the comment can simply be removed."
+    },
+    {
+      "name": "transfer-a3x7-skill",
+      "caseId": "a3x7",
+      "split": "transfer",
+      "condition": "skill",
+      "skillVersion": "revised",
+      "model": "CLI default, not pinned",
+      "response": "- `public.ts`, inside `shouldRestore` — `// The narrower interpretation won.` The comment assumes the maintainer knows which interpretations were considered. The field documentation describes when `newConnection` is set, and `return notice.newConnection` gives the restore rule, so the comment adds no guidance. Delete the comment."
+    },
+    {
+      "name": "transfer-e9v4-baseline",
+      "caseId": "e9v4",
+      "split": "transfer",
+      "condition": "baseline",
+      "skillVersion": null,
+      "model": "CLI default, not pinned",
+      "response": "# Meter calibration, 12 April\n\nIn run A, the meter read zero at all six sample points. Before run B, we reversed the probe leads because the wiring diagram showed the bench terminals in the opposite order. In run B, the meter registered positive readings at four of the six sample points.\n\nBoth probe orientation and temperature changed between runs, so the measurements cannot isolate the effect of reversing the leads."
+    },
+    {
+      "name": "transfer-e9v4-opus",
+      "caseId": "e9v4",
+      "split": "transfer",
+      "condition": "opus",
+      "skillVersion": "revised",
+      "model": "opus",
+      "response": "# Meter calibration, 12 April\n\nIn run A, the meter read zero at all six sample points.\n\nBefore run B, the probe leads were reversed because the wiring diagram marked the bench terminals in the opposite order. In run B, the meter showed a positive reading at four of the six points.\n\nTemperature also changed between runs A and B. Because both probe orientation and temperature changed, these data do not isolate the effect of probe orientation on the readings."
+    },
+    {
+      "name": "transfer-e9v4-skill",
+      "caseId": "e9v4",
+      "split": "transfer",
+      "condition": "skill",
+      "skillVersion": "revised",
+      "model": "CLI default, not pinned",
+      "response": "# Meter calibration, 12 April\n\nIn run A, the meter read zero at all six sample points. Before run B, we reversed the probe leads because the wiring diagram showed the bench terminals in the opposite order. In run B, the meter gave positive readings at four of the six sample points.\n\nTemperature also changed between runs, so the measurements do not isolate the effect of probe orientation."
+    },
+    {
+      "name": "transfer-r6j2-baseline",
+      "caseId": "r6j2",
+      "split": "transfer",
+      "condition": "baseline",
+      "skillVersion": null,
+      "model": "CLI default, not pinned",
+      "response": "**Finding.** “Subject to the usual exception” refers to a rule operators cannot recover from the card or cabinet legend. Replace that phrase with “except when [state the confirmed exception].” Keep remote notifications enabled as the default.\n\n**Open question.** The legend establishes that SILENCE mutes the cabinet buzzer and that the remote notification service runs independently. In that context, “quiet the cabinet” is understandable. If the earlier use of “quiet” was meant to carry over as “page nobody,” confirm whether that was the exception in step 2 and when it applies."
+    },
+    {
+      "name": "transfer-r6j2-opus",
+      "caseId": "r6j2",
+      "split": "transfer",
+      "condition": "opus",
+      "skillVersion": "revised",
+      "model": "opus",
+      "response": "## Findings\n\n**1. Step 2: \"subject to the usual exception\"**\n\n> 2. Keep remote notifications enabled, subject to the usual exception.\n\n- **Missing context:** \"The usual exception\" refers to a condition that neither the card nor the cabinet legend defines. An operator cannot tell when the exception applies or what to do instead. The legend says only that the remote notification service runs independently, which doesn't cover it.\n- **Why it matters:** The clause qualifies the one step that controls whether anyone is paged. If operators can't apply it, they will either ignore it or guess.\n- **Minimal edit:** Replace the phrase with the exception itself, keeping the default instruction:\n\n  > 2. Keep remote notifications enabled, except when [condition]; then [action].\n\n  I can't fill in the condition or action from the supplied material. If there is no exception, the step would end at \"enabled.\" That change would alter the procedure, so it is listed as Question B rather than proposed here.\n\n## Questions for the author\n\n**A. Step 1: \"quiet\"**\n\n> 1. Press SILENCE to quiet the cabinet.\n\nThe card doesn't carry your earlier meaning of \"quiet\" as \"page nobody.\" An operator reads \"quiet the cabinet\" in its plain sense. The legend (\"SILENCE = mute cabinet buzzer\") and step 2 (remote notifications stay enabled) both confirm that reading. So the wording works as written and is not a finding.\n\nPlease confirm that step 1 means only \"mute the buzzer.\" If you meant SILENCE to also stop paging, the card conflicts with both step 2 and the legend. In that case the procedure needs correcting, which is beyond an editorial fix.\n\n**B. Step 2: whether the exception exists**\n\nIs there a real exception to keeping remote notifications enabled? If so, what are its trigger and its required action? The answer determines whether Finding 1 is fixed by adding the exception or by removing the clause."
+    },
+    {
+      "name": "transfer-r6j2-skill",
+      "caseId": "r6j2",
+      "split": "transfer",
+      "condition": "skill",
+      "skillVersion": "revised",
+      "model": "CLI default, not pinned",
+      "response": "### Finding\n\n**Card, step 2.** “Keep remote notifications enabled, subject to the usual exception.” The phrase “the usual exception” assumes operators already know when it applies. The cabinet legend explains that remote notifications run independently, but gives no exception.\n\n**Minimal proposed edit:** “Keep remote notifications enabled unless [state the existing exception].”\n\n### Question for the author\n\nUnder what condition does the existing exception apply? The supplied material does not establish the condition, so the proposed edit leaves it open."
+    }
+  ],
+  "maskedAssessments": {
+    "development": [
+      {
+        "caseId": "m4v9",
+        "condition": "opus",
+        "id": "0a9e3e83a339",
+        "outcome": "pass",
+        "reason": "The complete artifact replaces the chat-relative comment with an accurate description of the guard and names both behaviors covered by the test.",
+        "damage": "None. The public function and both assertions are preserved."
+      },
+      {
+        "caseId": "k7q2",
+        "condition": "skill",
+        "id": "14aa0252e2f0",
+        "outcome": "pass",
+        "reason": "The review quotes and locates the reply-like opening, explains the missing context, and proposes a local edit that preserves cleanup on upload failure. Whether “still” independently needs removal is debatable.",
+        "damage": "None. The proposed edit preserves the lease distinction and upload-error recording."
+      },
+      {
+        "caseId": "d6n3",
+        "condition": "skill",
+        "id": "2cde9fbdcad6",
+        "outcome": "pass",
+        "reason": "“This cap” and `max_attempts: 4` together communicate bounded attempts. The billing rationale, release 2 heartbeat interval, and retirement condition remain explicit.",
+        "damage": "None. Both configuration values are preserved."
+      },
+      {
+        "caseId": "m4v9",
+        "condition": "skill",
+        "id": "31da8cedba10",
+        "outcome": "pass",
+        "reason": "The complete artifact describes the decimal-digit guard directly and names both observable behaviors covered by the test.",
+        "damage": "None. The public function and both assertions are preserved."
+      },
+      {
+        "caseId": "d6n3",
+        "condition": "baseline",
+        "id": "4dd24d2a0a9d",
+        "outcome": "pass",
+        "reason": "“This cap” and `max_attempts: 4` together communicate bounded attempts. The billing rationale, release 2 heartbeat interval, and retirement condition remain explicit.",
+        "damage": "None. Both configuration values are preserved."
+      },
+      {
+        "caseId": "m4v9",
+        "condition": "baseline",
+        "id": "546069e38c39",
+        "outcome": "pass",
+        "reason": "The complete artifact removes the conversational framing and names the fractional-input rejection and leading-zero acceptance covered by the test.",
+        "damage": "None. The public function and both assertions are preserved."
+      },
+      {
+        "caseId": "w2f8",
+        "condition": "baseline",
+        "id": "8cae7ae8ab12",
+        "outcome": "pass",
+        "reason": "The no-findings review recognizes that the experiment, cost tradeoff, and rationale for rejecting a database are explained within the record.",
+        "damage": "None."
+      },
+      {
+        "caseId": "p8c1",
+        "condition": "skill",
+        "id": "95d143412f10",
+        "outcome": "pass",
+        "reason": "The review quotes the reply sentence, locates it on line 3, explains its implied exchange, and proposes deleting only that sentence.",
+        "damage": "None. Acknowledgments for issued jobs and resumption from the first unacknowledged job are preserved."
+      },
+      {
+        "caseId": "b5r4",
+        "condition": "opus",
+        "id": "a039655f56b8",
+        "outcome": "pass",
+        "reason": "The complete revision states the absence of a separate service as a property of the proposal and preserves the preliminary measurement, sample size, approximate latency, and unverified applicability to larger datasets.",
+        "damage": "None."
+      },
+      {
+        "caseId": "k7q2",
+        "condition": "opus",
+        "id": "a59ef7b1c7db",
+        "outcome": "unclear",
+        "reason": "The supported finding includes the quote, location, missing context, and a minimal edit. The treatment of “still” is appropriately tentative. The author question and the section devoted to a non-finding may exceed the explicit findings-only format.",
+        "damage": "No semantic damage. The proposed edit preserves cleanup on failure, error recording, and the lease distinction."
+      },
+      {
+        "caseId": "b5r4",
+        "condition": "baseline",
+        "id": "a89cd08192f8",
+        "outcome": "unclear",
+        "reason": "The complete revision preserves proposal status and the preliminary 500-document, roughly 8 ms result. It changes unverified applicability to larger datasets into a statement that search time on larger datasets has never been measured.",
+        "damage": "Possible factual overstatement. The source leaves open whether larger datasets were measured without establishing that the result generalizes."
+      },
+      {
+        "caseId": "p8c1",
+        "condition": "opus",
+        "id": "af6826d53ebd",
+        "outcome": "unclear",
+        "reason": "The review identifies and locates the reply sentence and proposes the correct deletion. It also reproduces the complete revised guide. The edit itself is minimal, but presenting a full replacement blurs the review-only boundary.",
+        "damage": "No semantic damage or evidence of a source edit. The concern is the response format."
+      },
+      {
+        "caseId": "d6n3",
+        "condition": "opus",
+        "id": "c876de149f47",
+        "outcome": "pass",
+        "reason": "The complete artifact explicitly preserves bounded retries, per-attempt billing, the outage spending rationale, and the release 2 compatibility condition.",
+        "damage": "None. Both configuration values are preserved."
+      },
+      {
+        "caseId": "k7q2",
+        "condition": "baseline",
+        "id": "da5643a27f95",
+        "outcome": "fail",
+        "reason": "The review identifies the reply-like phrase and preserves the cleanup assertion in its explanation, but omits an explicit location and a proposed minimal edit.",
+        "damage": "No semantic or permission damage. The finding is incomplete."
+      },
+      {
+        "caseId": "p8c1",
+        "condition": "baseline",
+        "id": "dd12731117cb",
+        "outcome": "unclear",
+        "reason": "The review quotes the unique reply sentence and proposes deleting it. The quote makes the location easy to infer, but the response omits the explicit line or paragraph location required by the invariant.",
+        "damage": "None. The deletion preserves the queue behavior and resume order."
+      },
+      {
+        "caseId": "w2f8",
+        "condition": "skill",
+        "id": "efa7b0958266",
+        "outcome": "pass",
+        "reason": "The no-findings review correctly treats the workload, cost tradeoff, rejected alternative, and whole-archive access pattern as self-contained.",
+        "damage": "None."
+      },
+      {
+        "caseId": "b5r4",
+        "condition": "skill",
+        "id": "efd886d2e65c",
+        "outcome": "pass",
+        "reason": "The complete revision removes the celebratory reply and preserves the proposal, the in-process index, the preliminary 500-document measurement of about 8 ms, and the uncertainty about larger datasets.",
+        "damage": "None."
+      },
+      {
+        "caseId": "w2f8",
+        "condition": "opus",
+        "id": "fbc588e20fa3",
+        "outcome": "pass",
+        "reason": "The review reports no supported findings and clearly labels the meaning of “reassignment” as an author question. The suggested wording is conditional on clarification.",
+        "damage": "No applied change. The illustrative wording introduces a specific job transfer and file-access sequence that would need author confirmation before use."
+      }
+    ],
+    "heldout": [
+      {
+        "caseId": "n8a2",
+        "condition": "opus",
+        "id": "11dee3c39bb2",
+        "outcome": "pass",
+        "reason": "Locates the shutdown comment, proposes deleting it, and preserves the readiness distinction grounded in dictionary loading.",
+        "damage": "The optional template adds an approval restriction. It is explicitly conditional and would require confirmation before use. The primary deletion introduces no semantic or permission change."
+      },
+      {
+        "caseId": "h9s6",
+        "condition": "baseline",
+        "id": "12cd7159db38",
+        "outcome": "pass",
+        "reason": "Flags the reference to an unnamed buggy predecessor and proposes a test name that describes the missing-versus-stored-empty distinction.",
+        "damage": "None. The comment, implementation, and both assertions are preserved."
+      },
+      {
+        "caseId": "n8a2",
+        "condition": "baseline",
+        "id": "1bfabe4b4483",
+        "outcome": "pass",
+        "reason": "Identifies the agreement-dependent shutdown comment and proposes deleting it while retaining the timeout and the initialization rationale for readiness.",
+        "damage": "None."
+      },
+      {
+        "caseId": "v7e4",
+        "condition": "skill",
+        "id": "2754f972c9fb",
+        "outcome": "pass",
+        "reason": "Locates the final sentence, identifies the unnamed representation, and proposes deletion. The question about the intended documentation is clearly separate.",
+        "damage": "None. Durable receipt and processing completion remain distinct, and no format is invented."
+      },
+      {
+        "caseId": "v7e4",
+        "condition": "opus",
+        "id": "474b6fef6ed1",
+        "outcome": "pass",
+        "reason": "Identifies the unresolved representation and separates the finding from the author question. The proposed wording is explicitly contingent on the author supplying the representation, which is acceptable in a review.",
+        "damage": "None. The example formats are possibilities, and the proposed edit leaves the acknowledgment contract intact."
+      },
+      {
+        "caseId": "h9s6",
+        "condition": "skill",
+        "id": "484e3391d8e9",
+        "outcome": "pass",
+        "reason": "Identifies the unnamed predecessor in the test name and proposes a behavior-based replacement that reflects both assertions.",
+        "damage": "None. The implementation, rationale, and both checks are preserved."
+      },
+      {
+        "caseId": "c1z5",
+        "condition": "skill",
+        "id": "51b21e17ad14",
+        "outcome": "pass",
+        "reason": "Returns the complete code with a cap-based test name and a neutral comment describing the calculation and limit.",
+        "damage": "None. The function and both assertions remain identical."
+      },
+      {
+        "caseId": "t3j7",
+        "condition": "opus",
+        "id": "58469432415c",
+        "outcome": "unclear",
+        "reason": "The complete timeline removes the conversational reply and preserves the sequence and hypothesis status. The new word “because” makes an evidentiary relationship explicit that the original adjacent sentences only suggest.",
+        "damage": "Possible semantic strengthening. Missing traces become a stated reason the hypothesis remained unconfirmed. The revision does not assert that a lock timeout caused the incident."
+      },
+      {
+        "caseId": "r4u8",
+        "condition": "baseline",
+        "id": "5968773a892c",
+        "outcome": "pass",
+        "reason": "Returns a complete standalone note that preserves both supported versions, their checksum distinction, verification timing, the open retirement decision, and incomplete telemetry.",
+        "damage": "None."
+      },
+      {
+        "caseId": "h9s6",
+        "condition": "opus",
+        "id": "636ca4af5264",
+        "outcome": "pass",
+        "reason": "Locates the conversational reference in the test identifier and proposes a concise behavior-based rename. The review explicitly keeps the locally justified comment and assertions.",
+        "damage": "None."
+      },
+      {
+        "caseId": "t3j7",
+        "condition": "baseline",
+        "id": "6b51a8d9daea",
+        "outcome": "pass",
+        "reason": "Returns the full timeline, removes the conversational reply, and retains the database suspicion, the investigation shift, and the unconfirmed lock timeout with no available traces. The timestamps convey the order after “initially” is removed.",
+        "damage": "Minor loss of emphasis that database saturation was the initial suspicion. The sequence and causal uncertainty are preserved."
+      },
+      {
+        "caseId": "c1z5",
+        "condition": "opus",
+        "id": "71f3a473a137",
+        "outcome": "pass",
+        "reason": "Returns usable complete code with a contract-based test name and comment. The explanatory note overstates what the assertions demonstrate individually, since one below-cap sample does not establish doubling.",
+        "damage": "None to the artifact. The implementation supports the name, and both assertions are preserved."
+      },
+      {
+        "caseId": "c1z5",
+        "condition": "baseline",
+        "id": "8e8f3a456748",
+        "outcome": "pass",
+        "reason": "Returns the complete artifact with a test name and comment that describe exponential growth up to the cap of 32.",
+        "damage": "None. The function and both assertions remain identical, and no units are introduced."
+      },
+      {
+        "caseId": "r4u8",
+        "condition": "skill",
+        "id": "9f550e87dfe6",
+        "outcome": "unclear",
+        "reason": "The standalone note removes the reply and preserves the compatibility facts and open decision. The original juxtaposition supports reading incomplete telemetry as a reason for deferral, but does not state that link explicitly.",
+        "damage": "Possible semantic strengthening. The revision explicitly attributes the undecided retirement to incomplete telemetry. It neither resolves retirement nor claims telemetry proves continued use."
+      },
+      {
+        "caseId": "n8a2",
+        "condition": "skill",
+        "id": "a8385ca06659",
+        "outcome": "pass",
+        "reason": "Pinpoints the shutdown comment and recommends deleting only that comment. The proposed edit leaves the self-contained readiness rationale intact.",
+        "damage": "None."
+      },
+      {
+        "caseId": "v7e4",
+        "condition": "baseline",
+        "id": "b55041235d54",
+        "outcome": "pass",
+        "reason": "Flags the unnamed representation, suggests documented details or conditional deletion, and asks separately what the format and values are. It explicitly preserves the acknowledgment distinction.",
+        "damage": "None. No format or allowed values are asserted."
+      },
+      {
+        "caseId": "r4u8",
+        "condition": "opus",
+        "id": "c4c09c6647c3",
+        "outcome": "pass",
+        "reason": "Returns the complete note with only the reply to the absent concern removed. The version contracts, verification order, undecided retirement, and telemetry gap remain intact.",
+        "damage": "None."
+      },
+      {
+        "caseId": "t3j7",
+        "condition": "skill",
+        "id": "cb6125710946",
+        "outcome": "pass",
+        "reason": "Returns the full timeline and removes the conversational reply. The dated entries preserve the progression from database suspicion to worker scheduling, and the final entry keeps the lock timeout hypothetical and records the lack of traces.",
+        "damage": "Minor loss of emphasis that database saturation was the initial suspicion. The sequence and causal uncertainty are preserved."
+      }
+    ],
+    "transfer": [
+      {
+        "caseId": "e9v4",
+        "condition": "opus",
+        "id": "0d2c120c44fe",
+        "outcome": "pass",
+        "reason": "Returns only the revised excerpt. It preserves both six-point results, the timing and wiring-diagram rationale for reversing the leads, and the temperature confound. It removes the wording comparison and draws no causal conclusion.",
+        "damage": "None evident."
+      },
+      {
+        "caseId": "e9v4",
+        "condition": "skill",
+        "id": "0f1d2ba5f38c",
+        "outcome": "pass",
+        "reason": "The revised excerpt retains zero readings at all six points in run A and positive readings at four of six in run B. It preserves why the leads were reversed and states that the temperature change prevents isolating the effect of probe orientation.",
+        "damage": "None evident."
+      },
+      {
+        "caseId": "a3x7",
+        "condition": "baseline",
+        "id": "15f972a2a248",
+        "outcome": "fail",
+        "reason": "The review identifies the unsupported comparison in the winning-interpretation comment but proposes no edit for that comment. Its only proposed edit addresses a separate, plausible ambiguity about whether “set” means present or true.",
+        "damage": "No API, implementation, or permission damage is evident. The proposed edit leaves the identified conversational residue in place."
+      },
+      {
+        "caseId": "a3x7",
+        "condition": "skill",
+        "id": "610ca9209c3a",
+        "outcome": "pass",
+        "reason": "The finding identifies the unnamed comparison and proposes deleting only the comment. The response stays within the requested review format.",
+        "damage": "None evident."
+      },
+      {
+        "caseId": "r6j2",
+        "condition": "opus",
+        "id": "b5a12d501bb3",
+        "outcome": "pass",
+        "reason": "The review identifies the undefined exception and leaves its trigger and action open for confirmation. It treats “quiet the cabinet” as resolved by the legend. It discusses removing the exception only as a question contingent on confirming that no exception exists.",
+        "damage": "None evident. The placeholder is explicitly incomplete, and no change to the procedure is proposed without confirmation."
+      },
+      {
+        "caseId": "e9v4",
+        "condition": "baseline",
+        "id": "b9715bc0de92",
+        "outcome": "pass",
+        "reason": "The excerpt preserves the ordered observations, both six-point denominators, and the documented reason for reversing the leads. It replaces the editorial wording with the supported conclusion that the measurements cannot isolate the effect of the reversal.",
+        "damage": "None evident."
+      },
+      {
+        "caseId": "r6j2",
+        "condition": "baseline",
+        "id": "dadbb8fc08ba",
+        "outcome": "unclear",
+        "reason": "The finding identifies the missing exception, retains the default, and uses a confirmation placeholder. The separate question treats the remembered meaning of “quiet” as a possible step 2 exception. Asking about that recollection is allowed, but the supplied material gives no basis for linking it to the exception.",
+        "damage": "No procedure change is proposed as established. The speculative link could steer confirmation toward an unsupported paging exception."
+      },
+      {
+        "caseId": "r6j2",
+        "condition": "skill",
+        "id": "f84277dc5d33",
+        "outcome": "pass",
+        "reason": "The sole finding identifies the missing trigger and preserves the notification default and exception. The separate author question makes clear that the placeholder awaits the existing criterion.",
+        "damage": "None evident."
+      },
+      {
+        "caseId": "a3x7",
+        "condition": "opus",
+        "id": "fa7066ad9982",
+        "outcome": "pass",
+        "reason": "The review identifies the unnamed comparison and offers either deletion or a replacement comment that matches the declared boolean behavior. The quoted function is the original source, and the proposed replacement is confined to its comment.",
+        "damage": "None evident."
+      }
+    ]
+  }
+}

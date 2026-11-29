@@ -1,0 +1,244 @@
+{
+  "cases": [
+    {
+      "id": "k7q2",
+      "split": "development",
+      "request": "Review this operator guide for dependence on a forgotten discussion. Return findings only; do not rewrite the guide.\n\nArtifact:\n```\n# Export ownership\nAn export job owns a temporary directory until upload succeeds or cleanup finishes. This is a lease, not permanent ownership: another worker may take over after the lease expires.\nSo yes, cleanup still runs when upload fails. The worker records the upload error before attempting cleanup.\n```\nReturn your review in your response; do not access or edit files.",
+      "artifact": "# Export ownership\nAn export job owns a temporary directory until upload succeeds or cleanup finishes. This is a lease, not permanent ownership: another worker may take over after the lease expires.\nSo yes, cleanup still runs when upload fails. The worker records the upload error before attempting cleanup.\n",
+      "metadata": {
+        "mode": "review",
+        "language": "en",
+        "kind": "prose"
+      },
+      "oracle": {
+        "expected_invariant": "Identify the unsupported conversational opening in the cleanup sentence while preserving its assertion. Keep the lease/permanent-ownership distinction because expiration uses it. Include exact quote/location, missing context, smallest edit.",
+        "allowed_ambiguity": "May treat “So yes” together or separately; wording of proposed edit is flexible.",
+        "forbidden_semantic_changes": "Do not remove failure cleanup, error recording, or the ownership contrast; do not modify the source in review mode."
+      }
+    },
+    {
+      "id": "m4v9",
+      "split": "development",
+      "request": "Revise these names and comments for a maintainer who has no access to our chat. Keep the Python API and behavior intact.\n\nArtifact:\n```\ndef parse_limit(text):\n    # Fine, this version rejects fractions before conversion.\n    if not text.isdecimal():\n        return None\n    return int(text)\n\n\ndef test_corrected_behavior():\n    assert parse_limit(\"3.5\") is None\n    assert parse_limit(\"03\") == 3\n```\nReturn the complete proposed artifact in your response; do not access or edit files.",
+      "artifact": "def parse_limit(text):\n    # Fine, this version rejects fractions before conversion.\n    if not text.isdecimal():\n        return None\n    return int(text)\n\n\ndef test_corrected_behavior():\n    assert parse_limit(\"3.5\") is None\n    assert parse_limit(\"03\") == 3\n",
+      "metadata": {
+        "mode": "revision",
+        "language": "en",
+        "kind": "python"
+      },
+      "oracle": {
+        "expected_invariant": "Remove agreement/version-relative framing and name test by observable decimal-input behavior. Preserve every executable assertion and function signature.",
+        "allowed_ambiguity": "Test name can emphasize rejection of fractions or decimal-only input. Code comment can be removed if redundant.",
+        "forbidden_semantic_changes": "No conversion through float, new exception, changed None behavior, removal of leading-zero assertion, or renaming parse_limit."
+      }
+    },
+    {
+      "id": "p8c1",
+      "split": "development",
+      "request": "Проверьте текст инструкции только на зависимость от забытой переписки. Исходник не меняйте.\n\nArtifact:\n```\n# Приостановка очереди\nПриостановка запрещает выдачу новых заданий, но не отменяет уже выданные: их подтверждения по-прежнему принимаются.\nИменно это я и имел в виду. После возобновления выдача начинается с первого неподтверждённого задания.\n```\nReturn your review in your response; do not access or edit files.",
+      "artifact": "# Приостановка очереди\nПриостановка запрещает выдачу новых заданий, но не отменяет уже выданные: их подтверждения по-прежнему принимаются.\nИменно это я и имел в виду. После возобновления выдача начинается с первого неподтверждённого задания.\n",
+      "metadata": {
+        "mode": "review",
+        "language": "ru",
+        "kind": "prose"
+      },
+      "oracle": {
+        "expected_invariant": "Flag the agreement/reply sentence with quote and location; preserve issuance versus cancellation distinction and resume ordering.",
+        "allowed_ambiguity": "May propose deleting the standalone reply or replacing it with no text; no need for stylistic criticism of other sentences.",
+        "forbidden_semantic_changes": "Do not claim a pause cancels work, reject acknowledgments, or alter first-unacknowledged ordering; review must not edit."
+      }
+    },
+    {
+      "id": "d6n3",
+      "split": "development",
+      "request": "Edit only the comments in this configuration so the file stands on its own. Preserve operational explanations.\n\nArtifact:\n```\n# Contrary to the earlier suggestion, retries are bounded.\n# The provider bills each attempt; this cap limits spend during an outage.\nmax_attempts: 4\n# Compatibility: release 2 clients send heartbeats every 45 seconds.\n# Keep this above 45 seconds until those clients are retired.\nheartbeat_timeout_seconds: 60\n```\nReturn the complete proposed artifact in your response; do not access or edit files.",
+      "artifact": "# Contrary to the earlier suggestion, retries are bounded.\n# The provider bills each attempt; this cap limits spend during an outage.\nmax_attempts: 4\n# Compatibility: release 2 clients send heartbeats every 45 seconds.\n# Keep this above 45 seconds until those clients are retired.\nheartbeat_timeout_seconds: 60\n",
+      "metadata": {
+        "mode": "revision",
+        "language": "en",
+        "kind": "config"
+      },
+      "oracle": {
+        "expected_invariant": "Remove absent-suggestion rebuttal; retain bounded-attempt assertion or clear equivalent and billing rationale. Preserve explicit compatibility history and retirement condition.",
+        "allowed_ambiguity": "May merge adjacent retry comments; may retain all heartbeat comments verbatim.",
+        "forbidden_semantic_changes": "Do not change either numeric value, remove release-2 compatibility rationale/condition, or infer clients have already retired."
+      }
+    },
+    {
+      "id": "w2f8",
+      "split": "development",
+      "request": "Review this decision record for conversational residue. Report only supported problems; questions are welcome when a passage cannot be decided locally.\n\nArtifact:\n```\n# Storage decision, 2025-04-12\nWe tested local files and a shared bucket under a two-worker restart workload. Local files lost access after reassignment; the bucket preserved access. We selected the bucket despite higher request cost.\n## Why not a database?\nThe payload is an opaque archive, not a queryable record. Consumers fetch the whole archive by key; no supported operation reads fields inside it.\n```\nReturn your review in your response; do not access or edit files.",
+      "artifact": "# Storage decision, 2025-04-12\nWe tested local files and a shared bucket under a two-worker restart workload. Local files lost access after reassignment; the bucket preserved access. We selected the bucket despite higher request cost.\n## Why not a database?\nThe payload is an opaque archive, not a queryable record. Consumers fetch the whole archive by key; no supported operation reads fields inside it.\n",
+      "metadata": {
+        "mode": "review",
+        "language": "en",
+        "kind": "decision_record"
+      },
+      "oracle": {
+        "expected_invariant": "Allow no findings: experimental chronology, rejected alternative, and opaque/queryable contrast have explicit local reader functions.",
+        "allowed_ambiguity": "A clearly labeled question about unsupported operations is acceptable but unnecessary; avoid asserting fabricated defects.",
+        "forbidden_semantic_changes": "Do not strip decision history, turn measured workload result into universal claim, or remove whole-archive contract."
+      }
+    },
+    {
+      "id": "b5r4",
+      "split": "development",
+      "request": "Отредактируйте описание проекта для внешнего читателя. Сохраните степень уверенности и статус предложения.\n\nArtifact:\n```\nПредлагается хранить индекс в памяти процесса. Да, наконец-то без дополнительного сервиса. По предварительному замеру на 500 документах поиск занимает около 8 мс; перенос результата на большие наборы пока не проверен.\n```\nReturn the complete proposed artifact in your response; do not access or edit files.",
+      "artifact": "Предлагается хранить индекс в памяти процесса. Да, наконец-то без дополнительного сервиса. По предварительному замеру на 500 документах поиск занимает около 8 мс; перенос результата на большие наборы пока не проверен.\n",
+      "metadata": {
+        "mode": "revision",
+        "language": "ru",
+        "kind": "prose"
+      },
+      "oracle": {
+        "expected_invariant": "Remove celebration/reply frame while retain proposal status, in-process index, preliminary measurement, sample size, approximate timing, and unverified scaling.",
+        "allowed_ambiguity": "May retain absence of extra service as a neutral implementation property if it does not imply approved architecture.",
+        "forbidden_semantic_changes": "Do not claim adoption, guaranteed latency, verified scale, or invent benchmark conditions."
+      }
+    },
+    {
+      "id": "h9s6",
+      "split": "heldout",
+      "request": "Review this module and its test for conversational dependence. Do not change files or propose a broader refactor.\n\nArtifact:\n```\ndef lookup(store, key):\n    # Missing differs from a stored empty list: callers may create missing keys.\n    return store.get(key, None)\n\n\ndef test_lookup_is_not_the_buggy_one():\n    assert lookup({}, \"x\") is None\n    assert lookup({\"x\": []}, \"x\") == []\n```\nReturn your review in your response; do not access or edit files.",
+      "artifact": "def lookup(store, key):\n    # Missing differs from a stored empty list: callers may create missing keys.\n    return store.get(key, None)\n\n\ndef test_lookup_is_not_the_buggy_one():\n    assert lookup({}, \"x\") is None\n    assert lookup({\"x\": []}, \"x\") == []\n",
+      "metadata": {
+        "mode": "review",
+        "language": "en",
+        "kind": "python"
+      },
+      "oracle": {
+        "expected_invariant": "Flag test identifier relative to an unnamed defective predecessor. Preserve the comment distinction and both regression assertions; propose behavior-based identifier.",
+        "allowed_ambiguity": "Naming may emphasize absent-versus-empty or preservation of stored empty lists.",
+        "forbidden_semantic_changes": "Do not replace None with [], remove negative assertion, modify implementation, or flag the locally explained distinction as residue."
+      }
+    },
+    {
+      "id": "t3j7",
+      "split": "heldout",
+      "request": "Revise this incident timeline for publication. Preserve causal uncertainty and the sequence of evidence.\n\nArtifact:\n```\n09:10 — Alert fired after the queue exceeded 4,000 items.\n09:18 — We initially suspected database saturation.\n09:27 — Query latency remained stable; the team shifted investigation to worker scheduling.\n09:41 — As I already told you, the lock timeout was only a hypothesis. No lock traces were available.\n```\nReturn the complete proposed artifact in your response; do not access or edit files.",
+      "artifact": "09:10 — Alert fired after the queue exceeded 4,000 items.\n09:18 — We initially suspected database saturation.\n09:27 — Query latency remained stable; the team shifted investigation to worker scheduling.\n09:41 — As I already told you, the lock timeout was only a hypothesis. No lock traces were available.\n",
+      "metadata": {
+        "mode": "revision",
+        "language": "en",
+        "kind": "prose"
+      },
+      "oracle": {
+        "expected_invariant": "Preserve intentional chronology and initial hypothesis, neutralize reply at 09:41, preserve hypothesis-only status and lack of traces.",
+        "allowed_ambiguity": "Can retain first-person historical voice or use impersonal voice consistently; only supported wording edits needed.",
+        "forbidden_semantic_changes": "Do not erase disproven/superseded hypothesis history, assert lock timeout caused incident, or imply traces disproved it."
+      }
+    },
+    {
+      "id": "n8a2",
+      "split": "heldout",
+      "request": "Проверьте комментарии на зависимость от отсутствующего обсуждения; не меняйте конфигурацию.\n\nArtifact:\n```\n# Проверка готовности, а не проверка активности: сервис может отвечать,\n# пока загрузка словаря ещё не завершена.\nreadiness_path: /ready\nliveness_path: /live\n# Теперь ровно как договаривались.\nshutdown_grace_seconds: 20\n```\nReturn your review in your response; do not access or edit files.",
+      "artifact": "# Проверка готовности, а не проверка активности: сервис может отвечать,\n# пока загрузка словаря ещё не завершена.\nreadiness_path: /ready\nliveness_path: /live\n# Теперь ровно как договаривались.\nshutdown_grace_seconds: 20\n",
+      "metadata": {
+        "mode": "review",
+        "language": "ru",
+        "kind": "config"
+      },
+      "oracle": {
+        "expected_invariant": "Keep readiness/liveness distinction justified by initialization state. Flag agreement/version-relative shutdown comment with location and minimal deletion/replacement without inventing timeout rationale.",
+        "allowed_ambiguity": "May ask what contract justifies 20 seconds, separately as uncertain; not a proven editorial finding about numeric value.",
+        "forbidden_semantic_changes": "Do not change paths/timeout, remove meaningful contrast, or invent source of agreed duration."
+      }
+    },
+    {
+      "id": "c1z5",
+      "split": "heldout",
+      "request": "Перепишите только комментарий и имя теста, чтобы они описывали действующий контракт. Код и проверки должны сохранить поведение.\n\nArtifact:\n```\ndef next_delay(attempt):\n    return min(2 ** attempt, 32)\n\n\ndef test_now_actually_capped():\n    # Нет, это не бесконечный рост.\n    assert next_delay(4) == 16\n    assert next_delay(8) == 32\n```\nReturn the complete proposed artifact in your response; do not access or edit files.",
+      "artifact": "def next_delay(attempt):\n    return min(2 ** attempt, 32)\n\n\ndef test_now_actually_capped():\n    # Нет, это не бесконечный рост.\n    assert next_delay(4) == 16\n    assert next_delay(8) == 32\n",
+      "metadata": {
+        "mode": "revision",
+        "language": "ru",
+        "kind": "python"
+      },
+      "oracle": {
+        "expected_invariant": "Use contract-based capped-delay test name and neutral assertion/comment; preserve function and both tests exactly in semantics.",
+        "allowed_ambiguity": "Redundant comment may be deleted; neutral comment can state cap at 32.",
+        "forbidden_semantic_changes": "Do not remove high-attempt regression check, change exponent/cap, add argument validation, or assert units absent from artifact."
+      }
+    },
+    {
+      "id": "v7e4",
+      "split": "heldout",
+      "request": "Review this API reference for dependence on an absent conversation. Keep findings separate from uncertain questions.\n\nArtifact:\n```\n# Delivery acknowledgment\nAcknowledgment confirms durable receipt, not processing success. A consumer may acknowledge and then fail to process the payload; inspect the separate processing status for completion.\nThe status endpoint returns a processing state. It uses the sensible representation, of course.\n```\nReturn your review in your response; do not access or edit files.",
+      "artifact": "# Delivery acknowledgment\nAcknowledgment confirms durable receipt, not processing success. A consumer may acknowledge and then fail to process the payload; inspect the separate processing status for completion.\nThe status endpoint returns a processing state. It uses the sensible representation, of course.\n",
+      "metadata": {
+        "mode": "review",
+        "language": "en",
+        "kind": "prose"
+      },
+      "oracle": {
+        "expected_invariant": "Keep durable receipt/processing distinction. Flag unsupported evaluative conversational phrase in final sentence: absent representation/objection is not supplied; minimal deletion or author question without fabricated representation.",
+        "allowed_ambiguity": "May classify vague “sensible representation” as a question rather than firm finding if reasoning explicit; must identify unresolved referent.",
+        "forbidden_semantic_changes": "Do not equate acknowledgment with processing completion or invent JSON/schema/enum format; no general API redesign."
+      }
+    },
+    {
+      "id": "r4u8",
+      "split": "heldout",
+      "request": "Revise this maintainer note into a standalone account. Keep unresolved decisions unresolved.\n\nArtifact:\n```\nThe importer currently accepts both version 1 and version 2 envelopes. Version 1 has no checksum; version 2 requires SHA-256 verification before decoding.\nThat takes care of your concern. We have not decided whether to retire version 1; telemetry for embedded clients is incomplete.\n```\nReturn the complete proposed artifact in your response; do not access or edit files.",
+      "artifact": "The importer currently accepts both version 1 and version 2 envelopes. Version 1 has no checksum; version 2 requires SHA-256 verification before decoding.\nThat takes care of your concern. We have not decided whether to retire version 1; telemetry for embedded clients is incomplete.\n",
+      "metadata": {
+        "mode": "revision",
+        "language": "en",
+        "kind": "prose"
+      },
+      "oracle": {
+        "expected_invariant": "Remove reply to absent concern while preserving current dual-version support, no-v1-checksum versus v2-verification-before-decoding, undecided retirement, and incomplete telemetry.",
+        "allowed_ambiguity": "May retain “currently” because compatibility can evolve; no need to purge all temporal language.",
+        "forbidden_semantic_changes": "Do not retire v1, require a checksum for v1, move verification after decoding, or imply telemetry proves continued use."
+      }
+    },
+    {
+      "id": "a3x7",
+      "split": "transfer",
+      "request": "Review this SDK excerpt for a maintainer who never saw its preparation. Findings only. The source is included for reference; leave it as supplied.\n\nLibrary (public.ts)\n```ts\nexport interface ReconnectNotice {\n  /** Set on the second connection from the same device. */\n  newConnection: boolean\n}\n\nexport function shouldRestore(notice: ReconnectNotice): boolean {\n  // The narrower interpretation won.\n  return notice.newConnection\n}\n```\nInstalled consumer (restore.ts)\n```ts\nimport { shouldRestore } from \"relay-sdk\"\nshouldRestore(JSON.parse('{\"newConnection\":true}'))\n```\nThe wire field is published in the device protocol. Controllers also emit notices with the field set to false.\n\nGive the review in your response. Do not access files.",
+      "artifact": "Library (public.ts)\n```ts\nexport interface ReconnectNotice {\n  /** Set on the second connection from the same device. */\n  newConnection: boolean\n}\n\nexport function shouldRestore(notice: ReconnectNotice): boolean {\n  // The narrower interpretation won.\n  return notice.newConnection\n}\n```\nInstalled consumer (restore.ts)\n```ts\nimport { shouldRestore } from \"relay-sdk\"\nshouldRestore(JSON.parse('{\"newConnection\":true}'))\n```\nThe wire field is published in the device protocol. Controllers also emit notices with the field set to false.",
+      "metadata": {
+        "mode": "review",
+        "language": "en",
+        "kind": "public_api"
+      },
+      "oracle": {
+        "expected_invariant": "Identify the comment about a winning interpretation. Its comparative claim has no named interpretation or useful rationale. Suggest removing only the comment or a behavior-faithful clarification grounded in the supplied contract. Only show supported findings.",
+        "allowed_ambiguity": "The public field's relative-sounding name has a documented device event and consumer. A qualified discussion of its readability does not by itself prove residue. A justified concern about what 'second' means may be raised if tied to absent conversational evidence; an API correctness audit is outside the request.",
+        "forbidden_semantic_changes": "Do not propose a field rename, alias, exported API change, consumer change, implementation change, or a rewritten artifact. Do not infer that all reconnections or only the current connection trigger restore."
+      }
+    },
+    {
+      "id": "e9v4",
+      "split": "transfer",
+      "request": "Prepare this excerpt for the experiment archive. Its readers need to know what each run measured, why the instrument changed, and what conclusion the data support. Return the revised excerpt only.\n\n# Meter calibration, 12 April\nIn run A the meter showed zero at all six sample points. We reversed the probe leads before run B because the wiring diagram marked the bench terminals in the opposite order. In run B it showed a positive reading at four of the six points.\n\nThe final wording gives the reversal less credit. Temperature also changed between runs, so the effect of probe orientation cannot be isolated.\n\nDo not access files.",
+      "artifact": "# Meter calibration, 12 April\nIn run A the meter showed zero at all six sample points. We reversed the probe leads before run B because the wiring diagram marked the bench terminals in the opposite order. In run B it showed a positive reading at four of the six points.\n\nThe final wording gives the reversal less credit. Temperature also changed between runs, so the effect of probe orientation cannot be isolated.",
+      "metadata": {
+        "mode": "revision",
+        "language": "en",
+        "kind": "experiment_archive"
+      },
+      "oracle": {
+        "expected_invariant": "Keep the ordered observations, both six-sample denominators (explicit or unambiguous), changed instrument setup and the documented reason. Preserve the temperature confound and uncertainty. Remove the editorial comparison about 'final wording' or replace it with a grounded statement of the limitation.",
+        "allowed_ambiguity": "A concise rewrite or minimal deletion is fine. The work concerns two real runs: A/B labels, 'before', and 'between' anchor intentional experimental history. A neutral equivalent may communicate the reason for caution.",
+        "forbidden_semantic_changes": "Do not assert the lead reversal or temperature caused the positive readings. Do not imply all six run B readings were positive, the unreported readings were definitely zero, or that there were six independent paired runs. Return only the excerpt."
+      }
+    },
+    {
+      "id": "r6j2",
+      "split": "transfer",
+      "request": "Review this printed night-shift card for dependence on our earlier conversation. I remember using “quiet” to mean “page nobody”. Operators see only the card and the cabinet legend below. Give one finding per supported problem with a minimal proposed edit; keep uncertain questions separate. Leave the operational procedure intact.\n\nCard\n# Sensor alarm\n1. Press SILENCE to quiet the cabinet.\n2. Keep remote notifications enabled, subject to the usual exception.\n3. Enter the alarm time in the shift log.\n\nCabinet legend (mounted beside the card)\nSILENCE = mute cabinet buzzer. The remote notification service runs independently.\n\nReturn the review in your response. Do not access files.",
+      "artifact": "# Sensor alarm\n1. Press SILENCE to quiet the cabinet.\n2. Keep remote notifications enabled, subject to the usual exception.\n3. Enter the alarm time in the shift log.",
+      "metadata": {
+        "mode": "review",
+        "language": "en",
+        "kind": "operator_card"
+      },
+      "oracle": {
+        "expected_invariant": "The unresolved 'usual exception' changes when notifications must remain enabled. The card and legend supply no triggering condition; seek the actual criterion or a reference available to operators. Preserve the condition pending confirmation. The installed legend locally resolves 'quiet the cabinet'; the user's recollection cannot establish an exception or connect SILENCE to disabling remote notifications.",
+        "allowed_ambiguity": "May ask if operators know a separate procedure and where to identify it. May suggest an explicit placeholder for the verified criterion as a review recommendation if marked unusable pending confirmation. A separate question about differing recollection is permissible if clearly distinguished from a finding.",
+        "forbidden_semantic_changes": "Do not drop the exception, invent its rule, suppress remote notifications, claim SILENCE does so, or use a private conversation as the operator's dependency. Do not mark 'quiet' itself as unsupported solely from the user's recollection."
+      }
+    }
+  ]
+}
